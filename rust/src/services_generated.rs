@@ -13,7 +13,9 @@ pub struct Services {
 impl Services {
     pub(crate) fn new(inner: Arc<ClientInner>) -> Self {
         Self {
-            boardgamegeek: BoardgamegeekApi { inner: Arc::clone(&inner) },
+            boardgamegeek: BoardgamegeekApi {
+                inner: Arc::clone(&inner),
+            },
         }
     }
 }
@@ -195,99 +197,150 @@ pub struct BoardgamegeekApi {
 
 impl BoardgamegeekApi {
     pub async fn blog(&self, params: BoardgamegeekBlogParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-blog", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-blog", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn blogpost(
         &self,
         params: BoardgamegeekBlogpostParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-blogpost", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-blogpost", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn blogposts(
         &self,
         params: BoardgamegeekBlogpostsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-blogposts", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "boardgamegeek-blogposts",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn blogs(&self, params: BoardgamegeekBlogsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-blogs", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-blogs", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn cardsets(
         &self,
         params: BoardgamegeekCardsetsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-cardsets", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-cardsets", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn entity(&self, params: BoardgamegeekEntityParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-entity", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-entity", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn game(&self, params: BoardgamegeekGameParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-game", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-game", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn geeklist(
         &self,
         params: BoardgamegeekGeeklistParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-geeklist", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-geeklist", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn geeklist_items(
         &self,
         params: BoardgamegeekGeeklistItemsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-geeklist-items", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "boardgamegeek-geeklist-items",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn geeklists(
         &self,
         params: BoardgamegeekGeeklistsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-geeklists", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "boardgamegeek-geeklists",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn hotness(&self, params: BoardgamegeekHotnessParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-hotness", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-hotness", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn links(&self, params: BoardgamegeekLinksParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-links", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-links", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn media(&self, params: BoardgamegeekMediaParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-media", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-media", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn recommendations(
         &self,
         params: BoardgamegeekRecommendationsParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-recommendations", &params, RequestOptions::default()).await
+        self.inner
+            .call(
+                "boardgamegeek-recommendations",
+                &params,
+                RequestOptions::default(),
+            )
+            .await
     }
 
     pub async fn reviews(&self, params: BoardgamegeekReviewsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-reviews", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-reviews", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn taxonomy(
         &self,
         params: BoardgamegeekTaxonomyParams,
     ) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-taxonomy", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-taxonomy", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn thread(&self, params: BoardgamegeekThreadParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-thread", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-thread", &params, RequestOptions::default())
+            .await
     }
 
     pub async fn threads(&self, params: BoardgamegeekThreadsParams) -> Result<ApiResponse, Error> {
-        self.inner.call("boardgamegeek-threads", &params, RequestOptions::default()).await
+        self.inner
+            .call("boardgamegeek-threads", &params, RequestOptions::default())
+            .await
     }
-
 }

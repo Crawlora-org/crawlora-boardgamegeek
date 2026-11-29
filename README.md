@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted BoardGameGeek API. Access 18 AP
 - Python: [`crawlora-boardgamegeek`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-boardgamegeek`](go.mod)
 - Ruby: [`crawlora-boardgamegeek`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-boardgamegeek:0.1.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-boardgamegeek:0.2.0`](java/README.md)
 - PHP: [`crawlora/boardgamegeek`](php/README.md)
 - Rust: [`crawlora-boardgamegeek`](rust/README.md)
 

@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted BoardGameGeek API. It exposes 18 
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-boardgamegeek</artifactId>
-  <version>0.1.0</version>
+  <version>0.2.0</version>
 </dependency>
 ```
 

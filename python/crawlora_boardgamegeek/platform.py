@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class BoardGameGeekClient(CrawloraClient):
     """Synchronous BoardGameGeek API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     def blog(self, **params: Any) -> Any:
@@ -121,7 +121,7 @@ class BoardGameGeekClient(CrawloraClient):
 class AsyncBoardGameGeekClient(AsyncCrawloraClient):
     """Asynchronous BoardGameGeek API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.1.0')
+        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.2.0')
         super().__init__(*args, **kwargs)
 
     async def blog(self, **params: Any) -> Any:

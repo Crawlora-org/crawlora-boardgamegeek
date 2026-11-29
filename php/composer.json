@@ -1,0 +1,45 @@
+{
+  "name": "crawlora/boardgamegeek",
+  "description": "Crawlora BoardGameGeek API client with 18 endpoints for public game, geeklist, review, thread, and taxonomy data",
+  "keywords": [
+    "crawlora",
+    "api-client",
+    "sdk",
+    "web-scraping",
+    "scraping-api",
+    "boardgamegeek",
+    "boardgamegeek-api",
+    "boardgamegeek-scraper",
+    "boardgamegeek-data",
+    "boardgamegeek-public-game",
+    "boardgamegeek-geeklist",
+    "boardgamegeek-review",
+    "boardgamegeek-thread",
+    "boardgamegeek-taxonomy-data"
+  ],
+  "type": "library",
+  "license": "MIT",
+  "require": {
+    "php": ">=8.1",
+    "ext-curl": "*",
+    "ext-json": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Crawlora\\Boardgamegeek\\": "src/Crawlora/Boardgamegeek/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Crawlora\\Boardgamegeek\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "php tests/client_test.php"
+  },
+  "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-php-homepage",
+  "support": {
+    "source": "https://github.com/Crawlora-org/crawlora-boardgamegeek",
+    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-php-api-docs"
+  }
+}

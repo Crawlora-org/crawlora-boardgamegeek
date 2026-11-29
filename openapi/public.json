@@ -1,0 +1,4373 @@
+{
+  "basePath": "/api/v1",
+  "definitions": {
+    "app.Response": {
+      "description": "The Response struct is used for wrapping the API response with a code, message, and data.",
+      "properties": {
+        "code": {
+          "description": "Code is the HTTP status code or a custom code used to indicate the result of the request\n@example 200",
+          "type": "integer"
+        },
+        "data": {
+          "description": "Data is the response data (can be any object or null)\n@example {\"id\": 1, \"name\": \"John Doe\"}"
+        },
+        "msg": {
+          "description": "Msg is the message that describes the result of the request\n@example \"Request successful\""
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.APILink": {
+      "properties": {
+        "rel": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.AlternateName": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "nameid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Article": {
+      "properties": {
+        "adminStatus": {
+          "$ref": "#/definitions/boardgamegeek.ArticleAdminStatus"
+        },
+        "author": {
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        },
+        "bodyXml": {
+          "type": "string"
+        },
+        "canonical_link": {
+          "type": "string"
+        },
+        "collapsed": {
+          "type": "boolean"
+        },
+        "editdate": {
+          "type": "string"
+        },
+        "firstPost": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "rollsCount": {
+          "type": "integer"
+        },
+        "rollsEnabled": {
+          "type": "boolean"
+        },
+        "source": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ArticleAdminStatus": {
+      "properties": {
+        "stub": {
+          "type": "string"
+        },
+        "visibility": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Blog": {
+      "properties": {
+        "bannerimageid": {
+          "example": 8563675,
+          "type": "integer"
+        },
+        "canonical_link": {
+          "example": "https://boardgamegeek.com/blog/1/boardgamegeek-blog",
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "href": {
+          "example": "/blog/1/boardgamegeek-blog",
+          "type": "string"
+        },
+        "id": {
+          "example": "1",
+          "type": "string"
+        },
+        "images": {
+          "type": "object"
+        },
+        "logoimageid": {
+          "example": 7755516,
+          "type": "integer"
+        },
+        "name": {
+          "example": "BoardGameGeek Blog",
+          "type": "string"
+        },
+        "postCount": {
+          "example": 6242,
+          "type": "integer"
+        },
+        "subscriptionCount": {
+          "example": 6657,
+          "type": "integer"
+        },
+        "type": {
+          "example": "blogs",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPost": {
+      "properties": {
+        "author": {
+          "example": 3586471,
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        },
+        "bodyXml": {
+          "type": "string"
+        },
+        "canonical_link": {
+          "type": "string"
+        },
+        "categories": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "commentsAllowed": {
+          "type": "boolean"
+        },
+        "creator": {
+          "type": "object"
+        },
+        "domains": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "editdate": {
+          "type": "string"
+        },
+        "hasAngularLink": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "example": "194175",
+          "type": "string"
+        },
+        "linkedItems": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "parent": {
+          "type": "object"
+        },
+        "postdate": {
+          "example": "2026-11-29T10:52:37+00:00",
+          "type": "string"
+        },
+        "status": {
+          "example": "published",
+          "type": "string"
+        },
+        "type": {
+          "example": "blogposts",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPostResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "post": {
+          "$ref": "#/definitions/boardgamegeek.BlogPost"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPostSummary": {
+      "properties": {
+        "creator": {
+          "type": "object"
+        },
+        "hasAngularLink": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "example": "194175",
+          "type": "string"
+        },
+        "imageSets": {
+          "type": "object"
+        },
+        "name": {
+          "type": "string"
+        },
+        "numreplies": {
+          "type": "integer"
+        },
+        "numthumbs": {
+          "type": "integer"
+        },
+        "parent": {
+          "type": "object"
+        },
+        "reactions": {
+          "type": "object"
+        },
+        "type": {
+          "example": "blogposts",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogPostsResponse": {
+      "properties": {
+        "bloggerid": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "posts": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.BlogPostSummary"
+          },
+          "type": "array"
+        },
+        "sort": {
+          "example": "recent",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogResponse": {
+      "properties": {
+        "blog": {
+          "$ref": "#/definitions/boardgamegeek.Blog"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.BlogsResponse": {
+      "properties": {
+        "blogs": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Blog"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "operations": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "pageid": {
+          "example": 1,
+          "type": "integer"
+        },
+        "per_page": {
+          "example": 25,
+          "type": "integer"
+        },
+        "sort": {
+          "example": "active",
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "example": 6190,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.CardSet": {
+      "properties": {
+        "addon": {
+          "type": "boolean"
+        },
+        "cardTypes": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.CardType"
+          },
+          "type": "array"
+        },
+        "itemstate": {
+          "type": "string"
+        },
+        "linkid": {
+          "type": "string"
+        },
+        "linktype": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "rep_imageid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.CardType": {
+      "properties": {
+        "height": {
+          "type": "string"
+        },
+        "itemstate": {
+          "type": "string"
+        },
+        "linkid": {
+          "type": "string"
+        },
+        "linktype": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "quantity": {
+          "type": "string"
+        },
+        "quantity_note": {
+          "type": "string"
+        },
+        "rep_imageid": {
+          "type": "string"
+        },
+        "width": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.CardsetsResponse": {
+      "properties": {
+        "cardSets": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.CardSet"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "hasBaseOrExpansionCardSets": {
+          "type": "boolean"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Descriptor": {
+      "properties": {
+        "displayValue": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.DynamicInfo": {
+      "properties": {
+        "polls": {
+          "$ref": "#/definitions/boardgamegeek.Polls"
+        },
+        "rankinfo": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.RankInfo"
+          },
+          "type": "array"
+        },
+        "relatedcounts": {
+          "$ref": "#/definitions/boardgamegeek.RelatedCounts"
+        },
+        "stats": {
+          "$ref": "#/definitions/boardgamegeek.DynamicStats"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.DynamicStats": {
+      "properties": {
+        "average": {
+          "type": "string"
+        },
+        "avgweight": {
+          "type": "string"
+        },
+        "baverage": {
+          "type": "string"
+        },
+        "numcomments": {
+          "type": "string"
+        },
+        "numfans": {},
+        "numgeeklists": {
+          "type": "string"
+        },
+        "numhasparts": {
+          "type": "string"
+        },
+        "numowned": {
+          "type": "string"
+        },
+        "numplays": {
+          "description": "The source sends these three as numbers on some reads and strings on\nothers, so they are preserved as sent rather than coerced."
+        },
+        "numplays_month": {},
+        "numpreordered": {
+          "type": "string"
+        },
+        "numprevowned": {
+          "type": "string"
+        },
+        "numtrading": {
+          "type": "string"
+        },
+        "numwanting": {
+          "type": "string"
+        },
+        "numwantparts": {
+          "type": "string"
+        },
+        "numwanttobuy": {
+          "type": "string"
+        },
+        "numwanttoplay": {
+          "type": "string"
+        },
+        "numweights": {
+          "type": "string"
+        },
+        "numwish": {
+          "type": "string"
+        },
+        "numwishlistcomments": {
+          "type": "string"
+        },
+        "playmonth": {
+          "type": "string"
+        },
+        "stddev": {
+          "type": "string"
+        },
+        "usersrated": {
+          "type": "string"
+        },
+        "views": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.EntityResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "item": {
+          "$ref": "#/definitions/boardgamegeek.Item"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "schema": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.FieldData"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/boardgamegeek.DynamicInfo"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.FieldData": {
+      "properties": {
+        "alternate": {
+          "type": "boolean"
+        },
+        "chain_index": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "chain_title": {
+          "type": "string"
+        },
+        "datatype": {
+          "type": "string"
+        },
+        "fieldname": {
+          "type": "string"
+        },
+        "fullcredits": {
+          "type": "boolean"
+        },
+        "keyname": {
+          "type": "string"
+        },
+        "linktype": {
+          "type": "string"
+        },
+        "lookup_subtype": {
+          "type": "string"
+        },
+        "other_objecttype": {
+          "type": "string"
+        },
+        "other_subtype": {
+          "type": "string"
+        },
+        "primaryname": {
+          "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "self_prefix": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "unclickable": {
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.File": {
+      "properties": {
+        "description": {},
+        "fileid": {
+          "type": "string"
+        },
+        "filename": {
+          "type": "string"
+        },
+        "filepageid": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "languageid": {
+          "type": "string"
+        },
+        "numcomments": {
+          "type": "string"
+        },
+        "numpositive": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/boardgamegeek.UserRef"
+        },
+        "userid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ForumRef": {
+      "properties": {
+        "adminonly": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "displayorder": {
+          "type": "string"
+        },
+        "forumid": {},
+        "geekmod": {
+          "type": "string"
+        },
+        "groupid": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "lastpostdate": {
+          "type": "string"
+        },
+        "noposting": {
+          "type": "string"
+        },
+        "numposts": {
+          "type": "string"
+        },
+        "numthreads": {
+          "type": "integer"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GameResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "item": {
+          "$ref": "#/definitions/boardgamegeek.Item"
+        },
+        "schema": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.FieldData"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "stats": {
+          "$ref": "#/definitions/boardgamegeek.DynamicInfo"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistCategoryFilter": {
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistDetail": {
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "bodyXml": {
+          "type": "string"
+        },
+        "canonical_link": {
+          "type": "string"
+        },
+        "commentsAllowed": {
+          "type": "boolean"
+        },
+        "creator": {
+          "type": "integer"
+        },
+        "domains": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "editdate": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "ordinalDirection": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "publicAdditionsAllowed": {
+          "type": "boolean"
+        },
+        "sortType": {
+          "type": "string"
+        },
+        "stealth": {
+          "type": "boolean"
+        },
+        "submitted": {
+          "type": "boolean"
+        },
+        "trade": {
+          "type": "boolean"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistItem": {
+      "properties": {
+        "author": {
+          "type": "integer"
+        },
+        "body": {
+          "type": "string"
+        },
+        "bodyXml": {
+          "type": "string"
+        },
+        "editdate": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "imageOverridden": {
+          "type": "boolean"
+        },
+        "imageid": {},
+        "item": {
+          "$ref": "#/definitions/boardgamegeek.ItemSummary"
+        },
+        "linkedImage": {},
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "listid": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "rollsCount": {
+          "type": "integer"
+        },
+        "rollsEnabled": {
+          "type": "boolean"
+        },
+        "stats": {
+          "$ref": "#/definitions/boardgamegeek.GeeklistItemStats"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistItemStats": {
+      "properties": {
+        "average": {
+          "type": "number"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "usersrated": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistItemsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.GeeklistItem"
+          },
+          "type": "array"
+        },
+        "listid": {
+          "type": "string"
+        },
+        "pageid": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "geeklist": {
+          "$ref": "#/definitions/boardgamegeek.GeeklistDetail"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistSummary": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "lastreplydate": {
+          "type": "string"
+        },
+        "numitems": {
+          "type": "string"
+        },
+        "numrecommend": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.GeeklistsResponse": {
+      "properties": {
+        "categories": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.GeeklistCategoryFilter"
+          },
+          "type": "array"
+        },
+        "category": {
+          "type": "string"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "end_page": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "lists": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.GeeklistSummary"
+          },
+          "type": "array"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "pageid": {
+          "type": "integer"
+        },
+        "showcount": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.HotnessItem": {
+      "properties": {
+        "delta": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "$ref": "#/definitions/boardgamegeek.ImageSet"
+          },
+          "type": "object"
+        },
+        "imageurl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "rep_imageid": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "yearpublished": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.HotnessResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.HotnessItem"
+          },
+          "type": "array"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "showcount": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Image": {
+      "properties": {
+        "caption": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "imageid": {
+          "type": "string"
+        },
+        "imageurl": {
+          "type": "string"
+        },
+        "imageurl@2x": {
+          "type": "string"
+        },
+        "imageurl_lg": {
+          "type": "string"
+        },
+        "numcomments": {
+          "type": "string"
+        },
+        "numrecommend": {
+          "type": "integer"
+        },
+        "user": {
+          "$ref": "#/definitions/boardgamegeek.UserRef"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ImageSet": {
+      "properties": {
+        "src": {
+          "type": "string"
+        },
+        "src@2x": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Item": {
+      "properties": {
+        "alternatename": {
+          "type": "string"
+        },
+        "alternatenames": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.AlternateName"
+          },
+          "type": "array"
+        },
+        "alternatenamescount": {
+          "type": "integer"
+        },
+        "bggstore_product": {},
+        "canonical_link": {
+          "type": "string"
+        },
+        "depth": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "dimensions": {},
+        "focus_videoid": {
+          "type": "string"
+        },
+        "howtoplay_videoid": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "imageSets": {
+          "additionalProperties": {
+            "$ref": "#/definitions/boardgamegeek.ImageSet"
+          },
+          "type": "object"
+        },
+        "imageid": {},
+        "imagepagehref": {
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "imageurl": {
+          "type": "string"
+        },
+        "imageurl@2x": {
+          "type": "string"
+        },
+        "instructional_videoid": {
+          "type": "string"
+        },
+        "itemid": {
+          "type": "integer"
+        },
+        "itemstate": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string"
+        },
+        "labelpl": {
+          "type": "string"
+        },
+        "length": {
+          "type": "string"
+        },
+        "linkcounts": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "linkcounts_chain": {
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "type": "object"
+        },
+        "linkedname": {
+          "type": "string"
+        },
+        "linkednameid": {
+          "type": "string"
+        },
+        "links": {
+          "additionalProperties": {
+            "items": {
+              "$ref": "#/definitions/boardgamegeek.Link"
+            },
+            "type": "array"
+          },
+          "type": "object"
+        },
+        "maxplayers": {
+          "type": "string"
+        },
+        "maxplaytime": {
+          "type": "string"
+        },
+        "minage": {
+          "type": "string"
+        },
+        "minplayers": {
+          "type": "string"
+        },
+        "minplaytime": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "integer"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "orderenddate": {
+          "type": "string"
+        },
+        "orderstartdate": {
+          "type": "string"
+        },
+        "ordertype": {},
+        "orderurl": {
+          "type": "string"
+        },
+        "override_rankable": {
+          "type": "integer"
+        },
+        "overridedate": {
+          "type": "string"
+        },
+        "playthrough_videoid": {
+          "type": "string"
+        },
+        "primaryname": {
+          "$ref": "#/definitions/boardgamegeek.NameRef"
+        },
+        "productcode": {
+          "description": "Board-game-version-specific fields.",
+          "type": "string"
+        },
+        "promoted_ad": {},
+        "releasecomment": {
+          "type": "string"
+        },
+        "releasedate": {
+          "type": "string"
+        },
+        "releasestatus": {},
+        "reviews_restricted": {
+          "type": "integer"
+        },
+        "secondarynamescount": {
+          "type": "integer"
+        },
+        "short_description": {
+          "type": "string"
+        },
+        "shortlabel": {
+          "type": "string"
+        },
+        "shortlabelpl": {
+          "type": "string"
+        },
+        "special_user": {
+          "$ref": "#/definitions/boardgamegeek.UserRef"
+        },
+        "subtype": {
+          "type": "string"
+        },
+        "subtypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "summary_videoid": {
+          "type": "string"
+        },
+        "targetco_url": {
+          "type": "string"
+        },
+        "topimageurl": {
+          "type": "string"
+        },
+        "type": {
+          "type": "string"
+        },
+        "versioninfo": {},
+        "versionname": {
+          "type": "string"
+        },
+        "walmart_id": {
+          "type": "string"
+        },
+        "website": {
+          "$ref": "#/definitions/boardgamegeek.Website"
+        },
+        "weight": {
+          "type": "string"
+        },
+        "width": {
+          "type": "string"
+        },
+        "wiki": {
+          "type": "string"
+        },
+        "yearpublished": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ItemSummary": {
+      "properties": {
+        "breadcrumbs": {},
+        "descriptors": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Descriptor"
+          },
+          "type": "array"
+        },
+        "hasAngularLink": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "imageSets": {
+          "additionalProperties": {
+            "$ref": "#/definitions/boardgamegeek.ImageSet"
+          },
+          "type": "object"
+        },
+        "imageid": {},
+        "label": {
+          "type": "string"
+        },
+        "labelpl": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "nameSortIndex": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Language": {
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Link": {
+      "properties": {
+        "canonical_link": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "itemstate": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "primarylink": {
+          "type": "integer"
+        },
+        "sortindex": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.LinkedItem": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "itemstate": {
+          "type": "string"
+        },
+        "linkid": {
+          "type": "string"
+        },
+        "links": {},
+        "linktype": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "rep_imageid": {
+          "type": "string"
+        },
+        "subtype": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.LinksResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.LinkedItem"
+          },
+          "type": "array"
+        },
+        "linktype": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "pageid": {
+          "type": "integer"
+        },
+        "showcount": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.MediaResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "end_page": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "files": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.File"
+          },
+          "type": "array"
+        },
+        "images": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Image"
+          },
+          "type": "array"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "pageid": {
+          "type": "integer"
+        },
+        "showcount": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        },
+        "videos": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Video"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.NameRef": {
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "nameid": {
+          "type": "string"
+        },
+        "primaryname": {
+          "type": "string"
+        },
+        "sortindex": {
+          "type": "string"
+        },
+        "translit": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.PollRange": {
+      "properties": {
+        "max": {
+          "type": "integer"
+        },
+        "min": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Polls": {
+      "properties": {
+        "boardgameweight": {
+          "$ref": "#/definitions/boardgamegeek.WeightPoll"
+        },
+        "languagedependence": {
+          "type": "string"
+        },
+        "playerage": {
+          "type": "string"
+        },
+        "subdomain": {
+          "type": "string"
+        },
+        "userplayers": {
+          "$ref": "#/definitions/boardgamegeek.UserPlayersPoll"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.RankInfo": {
+      "properties": {
+        "baverage": {
+          "type": "string"
+        },
+        "browsesubtype": {
+          "type": "string"
+        },
+        "prettyname": {
+          "type": "string"
+        },
+        "rank": {
+          "type": "string"
+        },
+        "rankobjectid": {
+          "type": "integer"
+        },
+        "rankobjecttype": {
+          "type": "string"
+        },
+        "shortprettyname": {
+          "type": "string"
+        },
+        "subdomain": {
+          "type": "string"
+        },
+        "veryshortprettyname": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Recommendation": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "image": {
+          "$ref": "#/definitions/boardgamegeek.ImageSet"
+        },
+        "item": {
+          "$ref": "#/definitions/boardgamegeek.ItemSummary"
+        },
+        "numfans": {
+          "type": "integer"
+        },
+        "numvoters": {
+          "type": "integer"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "topImage": {
+          "$ref": "#/definitions/boardgamegeek.ImageSet"
+        },
+        "yearpublished": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.RecommendationsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "numrecs": {
+          "type": "integer"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "recs": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Recommendation"
+          },
+          "type": "array"
+        },
+        "showcount": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.RelatedCounts": {
+      "properties": {
+        "blogs": {
+          "type": "integer"
+        },
+        "news": {
+          "type": "integer"
+        },
+        "podcast": {
+          "type": "integer"
+        },
+        "weblink": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Review": {
+      "properties": {
+        "body": {
+          "type": "string"
+        },
+        "extvideoid": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "string"
+        },
+        "featuredPlacementSponsored": {},
+        "forumid": {
+          "type": "string"
+        },
+        "forumtitle": {
+          "type": "string"
+        },
+        "forumuid": {
+          "type": "string"
+        },
+        "frontpin": {
+          "type": "string"
+        },
+        "gallery": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "string"
+        },
+        "hidefrontpage": {
+          "type": "string"
+        },
+        "imageurl": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        },
+        "languageid": {
+          "type": "string"
+        },
+        "lastpostarticleid": {
+          "type": "string"
+        },
+        "lastpostdate": {
+          "type": "string"
+        },
+        "lastpostuserid": {
+          "type": "string"
+        },
+        "linkname": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "string"
+        },
+        "numposts": {
+          "type": "string"
+        },
+        "numrecommend": {
+          "description": "NumRecommend is a number on some rows and a string on others."
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "shadowthreadid": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "threadid": {
+          "description": "Text review thread fields.",
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/boardgamegeek.ReviewUser"
+        },
+        "userid": {
+          "type": "string"
+        },
+        "videohost": {
+          "type": "string"
+        },
+        "videoid": {
+          "description": "Video review fields.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ReviewCounts": {
+      "properties": {
+        "thread": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "video": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ReviewShowAll": {
+      "properties": {
+        "forum": {
+          "type": "string"
+        },
+        "video": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ReviewUser": {
+      "properties": {
+        "avatar": {
+          "type": "string"
+        },
+        "avatarfile": {
+          "type": "string"
+        },
+        "avatarurl_md": {
+          "type": "string"
+        },
+        "textreviewcount": {
+          "type": "integer"
+        },
+        "username": {
+          "type": "string"
+        },
+        "videoreviewcount": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ReviewsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "counts": {
+          "$ref": "#/definitions/boardgamegeek.ReviewCounts"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "hot": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Review"
+          },
+          "type": "array"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "recent": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Review"
+          },
+          "type": "array"
+        },
+        "showall": {
+          "$ref": "#/definitions/boardgamegeek.ReviewShowAll"
+        },
+        "source_url": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.TaxonomyObjectType": {
+      "properties": {
+        "link_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "name": {
+          "type": "string"
+        },
+        "subtypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "unverified_subtypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.TaxonomyResponse": {
+      "properties": {
+        "blog_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "blogpost_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "entity_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "geeklist_categories": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "geeklist_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "hotness_object_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_file_languages": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Language"
+          },
+          "type": "array"
+        },
+        "media_galleries": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_intervals": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_licenses": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_tags": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_types": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_video_galleries": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "media_video_languages": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Language"
+          },
+          "type": "array"
+        },
+        "notes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "object_types": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.TaxonomyObjectType"
+          },
+          "type": "array"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "thread_sorts": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "verified_at": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ThreadCrumb": {
+      "properties": {
+        "href": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ThreadInfo": {
+      "properties": {
+        "blocks_ads": {
+          "type": "boolean"
+        },
+        "canonical_link": {
+          "type": "string"
+        },
+        "creator": {
+          "type": "integer"
+        },
+        "crumbs": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.ThreadCrumb"
+          },
+          "type": "array"
+        },
+        "editdate": {
+          "type": "string"
+        },
+        "forumid": {
+          "type": "string"
+        },
+        "forumuid": {
+          "type": "string"
+        },
+        "frontpinned": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "hidefrontpage": {
+          "type": "boolean"
+        },
+        "href": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "locked": {
+          "type": "boolean"
+        },
+        "numpages": {
+          "type": "integer"
+        },
+        "numposts": {
+          "type": "integer"
+        },
+        "pagesize": {
+          "type": "integer"
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "shadowthreadid": {
+          "type": "integer"
+        },
+        "source": {
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "type": {
+              "type": "string"
+            }
+          },
+          "type": "object"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "threadid": {
+          "type": "integer"
+        },
+        "type": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ThreadResponse": {
+      "properties": {
+        "articles": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.Article"
+          },
+          "type": "array"
+        },
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "pageid": {
+          "type": "integer"
+        },
+        "per_page": {
+          "type": "integer"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "thread": {
+          "$ref": "#/definitions/boardgamegeek.ThreadInfo"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ThreadSummary": {
+      "properties": {
+        "forum_href": {
+          "type": "string"
+        },
+        "forum_name": {
+          "type": "string"
+        },
+        "forumid": {
+          "type": "string"
+        },
+        "forumlink": {
+          "type": "string"
+        },
+        "forumtitle": {
+          "type": "string"
+        },
+        "forumuid": {
+          "type": "string"
+        },
+        "frontpin": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "string"
+        },
+        "hidefrontpage": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "lastpostarticleid": {
+          "type": "string"
+        },
+        "lastpostdate": {
+          "type": "string"
+        },
+        "lastpostuserid": {
+          "type": "string"
+        },
+        "lastpostusername": {
+          "type": "string"
+        },
+        "linkname": {
+          "type": "string"
+        },
+        "locked": {
+          "type": "string"
+        },
+        "numposts": {
+          "type": "string"
+        },
+        "numrecommend": {
+          "type": "integer"
+        },
+        "objecthref": {
+          "type": "string"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objectlink": {
+          "type": "string"
+        },
+        "objectname": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "pagination": {
+          "type": "string"
+        },
+        "pin": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "shadowthreadid": {
+          "type": "string"
+        },
+        "subject": {
+          "type": "string"
+        },
+        "threadid": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/boardgamegeek.UserRef"
+        },
+        "userid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.ThreadsResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "end_page": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "forumid": {
+          "type": "integer"
+        },
+        "forums": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.ForumRef"
+          },
+          "type": "array"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "pageid": {
+          "type": "integer"
+        },
+        "showcount": {
+          "type": "integer"
+        },
+        "sort": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "threads": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.ThreadSummary"
+          },
+          "type": "array"
+        },
+        "total": {
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.UserPlayersPoll": {
+      "properties": {
+        "best": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.PollRange"
+          },
+          "type": "array"
+        },
+        "recommended": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.PollRange"
+          },
+          "type": "array"
+        },
+        "totalvotes": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.UserRef": {
+      "properties": {
+        "avatar": {
+          "type": "string"
+        },
+        "avatarfile": {
+          "type": "string"
+        },
+        "username": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Video": {
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "duration": {
+          "type": "string"
+        },
+        "extvideoid": {
+          "type": "string"
+        },
+        "featured": {
+          "type": "string"
+        },
+        "gallery": {
+          "type": "string"
+        },
+        "hidden": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "images": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object"
+        },
+        "language": {
+          "type": "string"
+        },
+        "languageid": {
+          "type": "string"
+        },
+        "numcomments": {
+          "type": "string"
+        },
+        "numrecommend": {
+          "type": "integer"
+        },
+        "objectid": {
+          "type": "string"
+        },
+        "objecttype": {
+          "type": "string"
+        },
+        "postdate": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/boardgamegeek.UserRef"
+        },
+        "userid": {
+          "type": "string"
+        },
+        "videohost": {
+          "type": "string"
+        },
+        "videoid": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.Website": {
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "url": {}
+      },
+      "type": "object"
+    },
+    "boardgamegeek.WeightPoll": {
+      "properties": {
+        "averageweight": {
+          "type": "number"
+        },
+        "votes": {
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  "host": "api.crawlora.net",
+  "info": {
+    "contact": {
+      "email": "support@crawlora.net",
+      "name": "API Support",
+      "url": "https://crawlora.net"
+    },
+    "description": "Crawlora is a hosted web-data and SERP API: call documented REST endpoints and get normalized JSON instead of HTML to parse — across search/SERP, maps and local, e-commerce, app stores, social, media and finance. One API key; Crawlora runs the proxy rotation, headless browsers and parsing behind the scenes. Billed pay-on-success: charged only on a successful 2xx response, 1-10 credits per call, with a free tier of 2,000 credits per month and no card. A hosted MCP server (mcp.crawlora.net/mcp) exposes the same catalog as agent tools. Search endpoints accept `q` as a universal alias for whichever search-term parameter they document (`query`, `term`, `keyword`, or Amazon's `k`), so one parameter name works across the whole catalog; an explicitly supplied documented name always wins.",
+    "license": {
+      "name": "Crawlora Terms of Service",
+      "url": "https://crawlora.net/terms"
+    },
+    "termsOfService": "https://crawlora.net/terms",
+    "title": "Crawlora API",
+    "version": "1.2",
+    "x-logo": {
+      "altText": "Crawlora",
+      "backgroundColor": "#FFFFFF",
+      "url": "https://raw.githubusercontent.com/Crawlora-org/crawlora-mcp/main/assets/logo-400x400.png"
+    }
+  },
+  "paths": {
+    "/boardgamegeek/blog/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one BoardGameGeek blog: name, description, href and canonical link, post and subscription counts, logo and banner images with their image ids. Use boardgamegeek_blogs to discover blog ids.",
+        "operationId": "boardgamegeek-blog",
+        "parameters": [
+          {
+            "description": "BoardGameGeek blog id, positive integer; the BoardGameGeek Blog is 1",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "1"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The blog id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No blog exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek blog's detail",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/blogpost/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one blog post: title, author id, creator (blogger) and parent blog, post and edit dates, plain-text body, rendered bodyXml, status, comments flag, domains, categories, linked items (the games the post mentions) and the source's discoverability links.",
+        "operationId": "boardgamegeek-blogpost",
+        "parameters": [
+          {
+            "description": "BoardGameGeek blog post id, positive integer from boardgamegeek_blogposts",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "194175"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogPostResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The blog post id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No blog post exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek blog post",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/blogposts": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the five most recent blog posts site-wide (the source serves exactly five rows and has no paging), or the five most recent posts of one blogger when bloggerid is given. Each row carries the post id, title, href, creator (blogger) and parent blog, thumb and reply counts and the preview image set. Sorted by recency (default) or hot. Use boardgamegeek_blogpost to read a post body.",
+        "operationId": "boardgamegeek-blogposts",
+        "parameters": [
+          {
+            "description": "Post sort: recent (default) or hot",
+            "enum": [
+              "recent",
+              "hot"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Optional blogger id (a post creator id), positive integer; lists only that blogger's recent posts",
+            "in": "query",
+            "name": "bloggerid",
+            "type": "integer",
+            "x-example": 20607
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogPostsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The sort or bloggerid is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List recent BoardGameGeek blog posts",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/blogs": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the BoardGameGeek blog directory (25 blogs per page, about 248 pages): each blog's id, name, href, canonical link, description, post and subscription counts, logo/banner images and image ids, plus the source's own sort options. Sorted by recent activity (active, the default) or by creation (recent). Includes BoardGameGeek News and the industry and designer blogs. A page past the end is a valid empty page.",
+        "operationId": "boardgamegeek-blogs",
+        "parameters": [
+          {
+            "description": "Directory sort: active (recently updated, default) or recent (newly created)",
+            "enum": [
+              "active",
+              "recent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string"
+          },
+          {
+            "description": "Page number, 1-1000; the source pages 25 blogs at a time and has about 248 pages",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.BlogsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The sort or page is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List BoardGameGeek blogs",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/cardsets/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the card sets recorded for a game, including the base or expansion flag, notes, prior card-set family links, and each set's card types with physical width/height, quantity and quantity notes. Useful for card-size or sleeving questions. A game with no card sets returns a valid empty list.",
+        "operationId": "boardgamegeek-cardsets",
+        "parameters": [
+          {
+            "description": "BoardGameGeek game id, positive integer; Catan is 13",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "13"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.CardsetsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The game id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No game exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a BoardGameGeek game's card sets",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/entity/{type}/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one non-game entity by canonical object type and numeric id: name, alternate names, description and wiki text, website, images, and the typed link map for that entity (for example a designer's credits, a publisher's games, a family's members, a category's games, or a version's parent game and publishers). Community counters and the item's field schema are merged in. Slug aliases are not accepted because they return item records without description content.",
+        "operationId": "boardgamegeek-entity",
+        "parameters": [
+          {
+            "description": "Entity object type",
+            "enum": [
+              "family",
+              "person",
+              "company",
+              "property",
+              "version"
+            ],
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "BoardGameGeek entity id, positive integer; the Catan family is 3",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "3"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.EntityResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The type is not allowed or the id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No entity of that type exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek family, person, company, property or version",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/game/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one BoardGameGeek game by its numeric item id: primary and alternate names, player counts, play time, minimum age, description and wiki text, official website, images, and the typed link map (designers, artists, publishers, categories, mechanics, families, expansions, versions, honors). Community ratings, rank lines, poll answers, and ownership/play counters are merged in, and the item's field schema is included. Uses BoardGameGeek's anonymous website JSON API; no token or login is involved.",
+        "operationId": "boardgamegeek-game",
+        "parameters": [
+          {
+            "description": "BoardGameGeek game (thing) id, positive integer; Catan is 13",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "13"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.GameResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No game exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek game's detail, ratings and links",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/geeklist/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one community geeklist's metadata and body: title, creator id, post/edit dates, plain-text body, rendered bodyXml, privacy/comment/trade flags, sort direction and domain, and the source's discoverability links (items, comments, thumbs, tips). Use boardgamegeek_geeklist_items to page its entries.",
+        "operationId": "boardgamegeek-geeklist",
+        "parameters": [
+          {
+            "description": "BoardGameGeek geeklist id, positive integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "387123"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.GeeklistResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The geeklist id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No geeklist exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek geeklist's detail",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/geeklist/{id}/items": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a geeklist's entries: each entry's id, linked item summary (id, name, href, descriptors, images), author id, post/edit dates, commentary body, optional custom image, rating snapshot and links. The source pages entries 25 at a time; a page past the end is a valid empty page.",
+        "operationId": "boardgamegeek-geeklist-items",
+        "parameters": [
+          {
+            "description": "BoardGameGeek geeklist id, positive integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "387123"
+          },
+          {
+            "description": "Entry page number, 1-1000; the source pages entries 25 at a time",
+            "in": "query",
+            "name": "page",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.GeeklistItemsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The geeklist id or page is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No geeklist exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a BoardGameGeek geeklist's entries",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/geeklists": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of the community geeklists that link an object, filtered by category (all, trade, general) and sorted by hot or recent. Each row carries the list title, author, item count, recommendation count and dates. The response includes the category filters the source offers and the list totals. Use boardgamegeek_geeklist and boardgamegeek_geeklist_items to read a list's content.",
+        "operationId": "boardgamegeek-geeklists",
+        "parameters": [
+          {
+            "description": "Object type: thing, family, person, company, property or version. Defaults to thing.",
+            "enum": [
+              "thing",
+              "family",
+              "person",
+              "company",
+              "property",
+              "version"
+            ],
+            "in": "query",
+            "name": "objecttype",
+            "type": "string",
+            "x-example": "thing"
+          },
+          {
+            "description": "Object identifier, positive integer; Catan is 13",
+            "in": "query",
+            "name": "objectid",
+            "required": true,
+            "type": "integer",
+            "x-example": 13
+          },
+          {
+            "description": "Category filter: all, trade or general. Defaults to general.",
+            "enum": [
+              "all",
+              "trade",
+              "general"
+            ],
+            "in": "query",
+            "name": "category",
+            "type": "string",
+            "x-example": "general"
+          },
+          {
+            "description": "Sort: hot or recent. Defaults to hot.",
+            "enum": [
+              "hot",
+              "recent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "hot"
+          },
+          {
+            "description": "Page size, 1-50",
+            "in": "query",
+            "name": "showcount",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Page number, 1-1000",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.GeeklistsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "An enum value or pagination parameter is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List geeklists that link a BoardGameGeek object",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/hotness": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the site's ranked hotness list for one object type: games (thing), people or companies, with the object identifier, name, rank position, rank delta since the previous day, year published (games only), short description (games only) and images. The list length is requested with showcount; the source caps it at 50.",
+        "operationId": "boardgamegeek-hotness",
+        "parameters": [
+          {
+            "description": "Object type; one of thing (games), person or company",
+            "enum": [
+              "thing",
+              "person",
+              "company"
+            ],
+            "in": "query",
+            "name": "objecttype",
+            "type": "string",
+            "x-example": "thing"
+          },
+          {
+            "description": "Requested list length, 1-50; the source caps the list at 50",
+            "in": "query",
+            "name": "showcount",
+            "type": "integer",
+            "x-example": 50
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.HotnessResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "An enum value or showcount is out of range",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get BoardGameGeek's current hotness list",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/links": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of a typed link list for an object: for a game, its mechanics, categories, designers, publishers, expansions or versions; for a family, its games; for a person, their credits; for a company, its games; for a property, its games; for a version, its parent game and publishers. Each row carries the linked object's identity, name, post date, subtype and image. The link type must be valid for the requested object type; see boardgamegeek-taxonomy for the complete per-type value space.",
+        "operationId": "boardgamegeek-links",
+        "parameters": [
+          {
+            "description": "Canonical object type that owns the links",
+            "enum": [
+              "thing",
+              "family",
+              "person",
+              "company",
+              "property",
+              "version"
+            ],
+            "in": "query",
+            "name": "objecttype",
+            "required": true,
+            "type": "string",
+            "x-example": "thing"
+          },
+          {
+            "description": "Object identifier, positive integer; Catan is 13",
+            "in": "query",
+            "name": "objectid",
+            "required": true,
+            "type": "integer",
+            "x-example": 13
+          },
+          {
+            "description": "Link type; must be one of the values verified for the object type (see boardgamegeek-taxonomy)",
+            "enum": [
+              "boardgame",
+              "boardgameaccessory",
+              "boardgameaccessoryartist",
+              "boardgameaccessorydesigner",
+              "boardgameartist",
+              "boardgamecategory",
+              "boardgamedesigner",
+              "boardgamedeveloper",
+              "boardgameeditor",
+              "boardgameexpansion",
+              "boardgamefamily",
+              "boardgamegraphicdesigner",
+              "boardgamehonor",
+              "boardgameinsertdesigner",
+              "boardgameintegration",
+              "boardgameissue",
+              "boardgameissueartist",
+              "boardgameissueauthor",
+              "boardgamemechanic",
+              "boardgamepublisher",
+              "boardgamesculptor",
+              "boardgamesolodesigner",
+              "boardgamesubdomain",
+              "boardgameversion",
+              "boardgameversionartist",
+              "boardgamewriter",
+              "cardset",
+              "containedin",
+              "contains",
+              "expandsboardgame",
+              "expandsvideogame",
+              "languages",
+              "reimplementation",
+              "reimplements",
+              "rpgartist",
+              "rpgdesigner",
+              "rpghonor",
+              "rpgissuearticleauthor",
+              "rpgissueartist",
+              "rpgissuedesigner",
+              "rpgissueproducer",
+              "rpgproducer",
+              "videogamebg",
+              "videogamedeveloper",
+              "videogameexpansion",
+              "videogamefranchise",
+              "videogamegenre",
+              "videogamemode",
+              "videogameplatform",
+              "videogamepublisher",
+              "videogameseries",
+              "videogametheme"
+            ],
+            "in": "query",
+            "name": "linktype",
+            "required": true,
+            "type": "string",
+            "x-example": "boardgamemechanic"
+          },
+          {
+            "description": "Page size, 1-50",
+            "in": "query",
+            "name": "showcount",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Page number, 1-1000",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.LinksResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "An enum value, id or page parameter is invalid, or the link type is not valid for the object type",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "The object does not exist",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a BoardGameGeek object's typed links",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/media/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of media for one item: gallery images with captions and vote counts, videos with host, title, duration and thumbnail, or file pages with filename, size and language. Exactly one of images, videos or files is populated. Filters follow the source's own per-kind filter models: images accept sort, interval, gallery, tag and license; videos accept sort, gallery and languageid; files accept sort and languageid. A filter used with the wrong kind is rejected locally with HTTP 400.",
+        "operationId": "boardgamegeek-media",
+        "parameters": [
+          {
+            "description": "BoardGameGeek item (thing) id, positive integer; Catan is 13",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "13"
+          },
+          {
+            "description": "Media kind; defaults to image",
+            "enum": [
+              "image",
+              "video",
+              "file"
+            ],
+            "in": "query",
+            "name": "type",
+            "type": "string",
+            "x-example": "image"
+          },
+          {
+            "description": "Page size, 1-50",
+            "in": "query",
+            "name": "showcount",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Page number, 1-1000",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "Sort order; applies to images, videos and files",
+            "enum": [
+              "hot",
+              "recent"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "hot"
+          },
+          {
+            "description": "Image date interval; image only",
+            "enum": [
+              "alltime",
+              "today",
+              "twodays",
+              "last7",
+              "last30",
+              "year"
+            ],
+            "in": "query",
+            "name": "interval",
+            "type": "string",
+            "x-example": "alltime"
+          },
+          {
+            "description": "Gallery filter. Images: all, game, person, creative. Videos: all, review, session, instructional, interview, unboxing, humor, other. Not valid for files.",
+            "enum": [
+              "all",
+              "game",
+              "person",
+              "creative",
+              "review",
+              "session",
+              "instructional",
+              "interview",
+              "unboxing",
+              "humor",
+              "other"
+            ],
+            "in": "query",
+            "name": "gallery",
+            "type": "string",
+            "x-example": "all"
+          },
+          {
+            "description": "Image category; image only",
+            "enum": [
+              "BoxFront",
+              "BoxBack",
+              "Components",
+              "Customized",
+              "Play",
+              "Miscellaneous",
+              "uncat"
+            ],
+            "in": "query",
+            "name": "tag",
+            "type": "string"
+          },
+          {
+            "description": "Image license filter; image only",
+            "enum": [
+              "reuse",
+              "commercial",
+              "modify"
+            ],
+            "in": "query",
+            "name": "license",
+            "type": "string",
+            "x-example": "commercial"
+          },
+          {
+            "description": "Media language id from boardgamegeek_taxonomy media_video_languages/media_file_languages; video and file only",
+            "in": "query",
+            "name": "languageid",
+            "type": "string",
+            "x-example": "2184"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.MediaResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "A filter is not valid for the requested media kind, or a parameter is out of range",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No item exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a BoardGameGeek item's images, videos or files",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/recommendations/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns BoardGameGeek's \"fans also like\" recommendations for one game: each suggested item's identity, name and image, plus the source's similarity rating, rank, voter count, year published and fan count. An unknown game id yields a valid empty list with count 0 rather than an error.",
+        "operationId": "boardgamegeek-recommendations",
+        "parameters": [
+          {
+            "description": "BoardGameGeek game id, positive integer; Catan is 13",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "13"
+          },
+          {
+            "description": "Maximum number of recommendations, 1-50",
+            "in": "query",
+            "name": "showcount",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.RecommendationsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get BoardGameGeek recommendations for a game",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/reviews/{type}/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns an object's hot and recent reviews as the source publishes them: text review threads (thread id, subject, forum, author, dates, post count) and video reviews (video id, host, external id, title, language, thumbnail), with the source's review totals and the paths to the full review lists. An object with no reviews is a valid empty result, not an error.",
+        "operationId": "boardgamegeek-reviews",
+        "parameters": [
+          {
+            "description": "Object type",
+            "enum": [
+              "thing",
+              "family",
+              "person",
+              "company",
+              "property",
+              "version"
+            ],
+            "in": "path",
+            "name": "type",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Object identifier, positive integer; Catan is 13",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "13"
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.ReviewsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The type or id is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a BoardGameGeek object's reviews",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/taxonomy": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns the complete pinned taxonomy this family accepts: the canonical object types and entity types, the live-verified subtypes for each object type (with separately listed unverified subtypes), the verified link types for each object type, and the hotness, media, media-filter and entity enums. Values were verified with anonymous live requests on the date in verified_at and are constants, not live reads. Use it to validate objecttype/linktype combinations before calling the other BoardGameGeek routes.",
+        "operationId": "boardgamegeek-taxonomy",
+        "parameters": [
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.TaxonomyResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List BoardGameGeek's object-type, subtype and link-type enums",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/thread/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns a forum thread's metadata (subject, forum id, creator, post/page counts, pin/lock flags, breadcrumbs) plus one page of its articles: article id, author id, post and edit dates, plain-text body, rendered bodyXml, first-post flag and links. The source pages articles 25 at a time; a page past the end is a valid empty page. Use boardgamegeek_threads to discover thread ids.",
+        "operationId": "boardgamegeek-thread",
+        "parameters": [
+          {
+            "description": "BoardGameGeek thread id, positive integer",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "3782789"
+          },
+          {
+            "description": "Article page number, 1-1000; the source pages articles 25 at a time",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.ThreadResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The id or page is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No thread exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek thread and one page of its articles",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/threads": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one page of forum threads for a BoardGameGeek object (game, family, person, company, property or version), sorted by hot, recent or active. Each row carries the thread id, subject, forum, author, post/last-post dates, post count, pin/lock flags and hrefs, and the response includes the forums that object exposes with their thread/post counts so callers can discover the forumid filter. Use boardgamegeek_thread to read a thread's articles.",
+        "operationId": "boardgamegeek-threads",
+        "parameters": [
+          {
+            "description": "Object type: thing, family, person, company, property or version. Defaults to thing.",
+            "enum": [
+              "thing",
+              "family",
+              "person",
+              "company",
+              "property",
+              "version"
+            ],
+            "in": "query",
+            "name": "objecttype",
+            "type": "string",
+            "x-example": "thing"
+          },
+          {
+            "description": "Object identifier, positive integer; Catan is 13",
+            "in": "query",
+            "name": "objectid",
+            "required": true,
+            "type": "integer",
+            "x-example": 13
+          },
+          {
+            "description": "Forum id from this route's forums list; unknown ids are ignored upstream, so use a listed id",
+            "in": "query",
+            "name": "forumid",
+            "type": "integer",
+            "x-example": 65
+          },
+          {
+            "description": "Thread sort: hot, recent or active. Defaults to recent.",
+            "enum": [
+              "hot",
+              "recent",
+              "active"
+            ],
+            "in": "query",
+            "name": "sort",
+            "type": "string",
+            "x-example": "recent"
+          },
+          {
+            "description": "Page size, 1-100; the source caps it at 100",
+            "in": "query",
+            "name": "showcount",
+            "type": "integer",
+            "x-example": 25
+          },
+          {
+            "description": "Page number, 1-1000",
+            "in": "query",
+            "name": "pageid",
+            "type": "integer",
+            "x-example": 1
+          },
+          {
+            "description": "API key required",
+            "in": "header",
+            "name": "x-api-key",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.ThreadsResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "An enum value or pagination parameter is invalid",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "List a BoardGameGeek object's forum threads",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    }
+  },
+  "schemes": [
+    "https"
+  ],
+  "securityDefinitions": {
+    "ApiKeyAuth": {
+      "in": "header",
+      "name": "x-api-key",
+      "type": "apiKey"
+    }
+  },
+  "swagger": "2.0",
+  "tags": [
+    {
+      "name": "boardgamegeek"
+    }
+  ]
+}

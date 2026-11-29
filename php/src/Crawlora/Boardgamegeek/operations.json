@@ -1,0 +1,1227 @@
+{
+  "platform": "boardgamegeek",
+  "operationCount": 18,
+  "operationIds": [
+    "boardgamegeek-blog",
+    "boardgamegeek-blogpost",
+    "boardgamegeek-blogposts",
+    "boardgamegeek-blogs",
+    "boardgamegeek-cardsets",
+    "boardgamegeek-entity",
+    "boardgamegeek-game",
+    "boardgamegeek-geeklist",
+    "boardgamegeek-geeklist-items",
+    "boardgamegeek-geeklists",
+    "boardgamegeek-hotness",
+    "boardgamegeek-links",
+    "boardgamegeek-media",
+    "boardgamegeek-recommendations",
+    "boardgamegeek-reviews",
+    "boardgamegeek-taxonomy",
+    "boardgamegeek-thread",
+    "boardgamegeek-threads"
+  ],
+  "methods": {
+    "blog": "boardgamegeek-blog",
+    "blogpost": "boardgamegeek-blogpost",
+    "blogposts": "boardgamegeek-blogposts",
+    "blogs": "boardgamegeek-blogs",
+    "cardsets": "boardgamegeek-cardsets",
+    "entity": "boardgamegeek-entity",
+    "game": "boardgamegeek-game",
+    "geeklist": "boardgamegeek-geeklist",
+    "geeklist_items": "boardgamegeek-geeklist-items",
+    "geeklists": "boardgamegeek-geeklists",
+    "hotness": "boardgamegeek-hotness",
+    "links": "boardgamegeek-links",
+    "media": "boardgamegeek-media",
+    "recommendations": "boardgamegeek-recommendations",
+    "reviews": "boardgamegeek-reviews",
+    "taxonomy": "boardgamegeek-taxonomy",
+    "thread": "boardgamegeek-thread",
+    "threads": "boardgamegeek-threads"
+  },
+  "operations": {
+    "boardgamegeek-blog": {
+      "id": "boardgamegeek-blog",
+      "method": "GET",
+      "path": "/boardgamegeek/blog/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek blog id, positive integer; the BoardGameGeek Blog is 1",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "1"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-blogpost": {
+      "id": "boardgamegeek-blogpost",
+      "method": "GET",
+      "path": "/boardgamegeek/blogpost/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek blog post id, positive integer from boardgamegeek_blogposts",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "194175"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-blogposts": {
+      "id": "boardgamegeek-blogposts",
+      "method": "GET",
+      "path": "/boardgamegeek/blogposts",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "recent",
+            "hot"
+          ]
+        },
+        {
+          "name": "bloggerid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Post sort: recent (default) or hot",
+          "enum": [
+            "recent",
+            "hot"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Optional blogger id (a post creator id), positive integer; lists only that blogger's recent posts",
+          "in": "query",
+          "name": "bloggerid",
+          "type": "integer",
+          "x-example": 20607
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-blogs": {
+      "id": "boardgamegeek-blogs",
+      "method": "GET",
+      "path": "/boardgamegeek/blogs",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "active",
+            "recent"
+          ]
+        },
+        {
+          "name": "pageid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Directory sort: active (recently updated, default) or recent (newly created)",
+          "enum": [
+            "active",
+            "recent"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string"
+        },
+        {
+          "description": "Page number, 1-1000; the source pages 25 blogs at a time and has about 248 pages",
+          "in": "query",
+          "name": "pageid",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-cardsets": {
+      "id": "boardgamegeek-cardsets",
+      "method": "GET",
+      "path": "/boardgamegeek/cardsets/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek game id, positive integer; Catan is 13",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "13"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-entity": {
+      "id": "boardgamegeek-entity",
+      "method": "GET",
+      "path": "/boardgamegeek/entity/{type}/{id}",
+      "pathParams": [
+        "type",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Entity object type",
+          "enum": [
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "BoardGameGeek entity id, positive integer; the Catan family is 3",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "3"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-game": {
+      "id": "boardgamegeek-game",
+      "method": "GET",
+      "path": "/boardgamegeek/game/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek game (thing) id, positive integer; Catan is 13",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "13"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-geeklist": {
+      "id": "boardgamegeek-geeklist",
+      "method": "GET",
+      "path": "/boardgamegeek/geeklist/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek geeklist id, positive integer",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "387123"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-geeklist-items": {
+      "id": "boardgamegeek-geeklist-items",
+      "method": "GET",
+      "path": "/boardgamegeek/geeklist/{id}/items",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "page",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek geeklist id, positive integer",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "387123"
+        },
+        {
+          "description": "Entry page number, 1-1000; the source pages entries 25 at a time",
+          "in": "query",
+          "name": "page",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-geeklists": {
+      "id": "boardgamegeek-geeklists",
+      "method": "GET",
+      "path": "/boardgamegeek/geeklists",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "objecttype",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ]
+        },
+        {
+          "name": "objectid",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "category",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "trade",
+            "general"
+          ]
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hot",
+            "recent"
+          ]
+        },
+        {
+          "name": "showcount",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pageid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Object type: thing, family, person, company, property or version. Defaults to thing.",
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ],
+          "in": "query",
+          "name": "objecttype",
+          "type": "string",
+          "x-example": "thing"
+        },
+        {
+          "description": "Object identifier, positive integer; Catan is 13",
+          "in": "query",
+          "name": "objectid",
+          "required": true,
+          "type": "integer",
+          "x-example": 13
+        },
+        {
+          "description": "Category filter: all, trade or general. Defaults to general.",
+          "enum": [
+            "all",
+            "trade",
+            "general"
+          ],
+          "in": "query",
+          "name": "category",
+          "type": "string",
+          "x-example": "general"
+        },
+        {
+          "description": "Sort: hot or recent. Defaults to hot.",
+          "enum": [
+            "hot",
+            "recent"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "hot"
+        },
+        {
+          "description": "Page size, 1-50",
+          "in": "query",
+          "name": "showcount",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Page number, 1-1000",
+          "in": "query",
+          "name": "pageid",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-hotness": {
+      "id": "boardgamegeek-hotness",
+      "method": "GET",
+      "path": "/boardgamegeek/hotness",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "objecttype",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "thing",
+            "person",
+            "company"
+          ]
+        },
+        {
+          "name": "showcount",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Object type; one of thing (games), person or company",
+          "enum": [
+            "thing",
+            "person",
+            "company"
+          ],
+          "in": "query",
+          "name": "objecttype",
+          "type": "string",
+          "x-example": "thing"
+        },
+        {
+          "description": "Requested list length, 1-50; the source caps the list at 50",
+          "in": "query",
+          "name": "showcount",
+          "type": "integer",
+          "x-example": 50
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-links": {
+      "id": "boardgamegeek-links",
+      "method": "GET",
+      "path": "/boardgamegeek/links",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "objecttype",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ]
+        },
+        {
+          "name": "objectid",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "linktype",
+          "in": "query",
+          "type": "string",
+          "required": true,
+          "enum": [
+            "boardgame",
+            "boardgameaccessory",
+            "boardgameaccessoryartist",
+            "boardgameaccessorydesigner",
+            "boardgameartist",
+            "boardgamecategory",
+            "boardgamedesigner",
+            "boardgamedeveloper",
+            "boardgameeditor",
+            "boardgameexpansion",
+            "boardgamefamily",
+            "boardgamegraphicdesigner",
+            "boardgamehonor",
+            "boardgameinsertdesigner",
+            "boardgameintegration",
+            "boardgameissue",
+            "boardgameissueartist",
+            "boardgameissueauthor",
+            "boardgamemechanic",
+            "boardgamepublisher",
+            "boardgamesculptor",
+            "boardgamesolodesigner",
+            "boardgamesubdomain",
+            "boardgameversion",
+            "boardgameversionartist",
+            "boardgamewriter",
+            "cardset",
+            "containedin",
+            "contains",
+            "expandsboardgame",
+            "expandsvideogame",
+            "languages",
+            "reimplementation",
+            "reimplements",
+            "rpgartist",
+            "rpgdesigner",
+            "rpghonor",
+            "rpgissuearticleauthor",
+            "rpgissueartist",
+            "rpgissuedesigner",
+            "rpgissueproducer",
+            "rpgproducer",
+            "videogamebg",
+            "videogamedeveloper",
+            "videogameexpansion",
+            "videogamefranchise",
+            "videogamegenre",
+            "videogamemode",
+            "videogameplatform",
+            "videogamepublisher",
+            "videogameseries",
+            "videogametheme"
+          ]
+        },
+        {
+          "name": "showcount",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pageid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Canonical object type that owns the links",
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ],
+          "in": "query",
+          "name": "objecttype",
+          "required": true,
+          "type": "string",
+          "x-example": "thing"
+        },
+        {
+          "description": "Object identifier, positive integer; Catan is 13",
+          "in": "query",
+          "name": "objectid",
+          "required": true,
+          "type": "integer",
+          "x-example": 13
+        },
+        {
+          "description": "Link type; must be one of the values verified for the object type (see boardgamegeek-taxonomy)",
+          "enum": [
+            "boardgame",
+            "boardgameaccessory",
+            "boardgameaccessoryartist",
+            "boardgameaccessorydesigner",
+            "boardgameartist",
+            "boardgamecategory",
+            "boardgamedesigner",
+            "boardgamedeveloper",
+            "boardgameeditor",
+            "boardgameexpansion",
+            "boardgamefamily",
+            "boardgamegraphicdesigner",
+            "boardgamehonor",
+            "boardgameinsertdesigner",
+            "boardgameintegration",
+            "boardgameissue",
+            "boardgameissueartist",
+            "boardgameissueauthor",
+            "boardgamemechanic",
+            "boardgamepublisher",
+            "boardgamesculptor",
+            "boardgamesolodesigner",
+            "boardgamesubdomain",
+            "boardgameversion",
+            "boardgameversionartist",
+            "boardgamewriter",
+            "cardset",
+            "containedin",
+            "contains",
+            "expandsboardgame",
+            "expandsvideogame",
+            "languages",
+            "reimplementation",
+            "reimplements",
+            "rpgartist",
+            "rpgdesigner",
+            "rpghonor",
+            "rpgissuearticleauthor",
+            "rpgissueartist",
+            "rpgissuedesigner",
+            "rpgissueproducer",
+            "rpgproducer",
+            "videogamebg",
+            "videogamedeveloper",
+            "videogameexpansion",
+            "videogamefranchise",
+            "videogamegenre",
+            "videogamemode",
+            "videogameplatform",
+            "videogamepublisher",
+            "videogameseries",
+            "videogametheme"
+          ],
+          "in": "query",
+          "name": "linktype",
+          "required": true,
+          "type": "string",
+          "x-example": "boardgamemechanic"
+        },
+        {
+          "description": "Page size, 1-50",
+          "in": "query",
+          "name": "showcount",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Page number, 1-1000",
+          "in": "query",
+          "name": "pageid",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-media": {
+      "id": "boardgamegeek-media",
+      "method": "GET",
+      "path": "/boardgamegeek/media/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "type",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "image",
+            "video",
+            "file"
+          ]
+        },
+        {
+          "name": "showcount",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pageid",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hot",
+            "recent"
+          ]
+        },
+        {
+          "name": "interval",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "alltime",
+            "today",
+            "twodays",
+            "last7",
+            "last30",
+            "year"
+          ]
+        },
+        {
+          "name": "gallery",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "all",
+            "game",
+            "person",
+            "creative",
+            "review",
+            "session",
+            "instructional",
+            "interview",
+            "unboxing",
+            "humor",
+            "other"
+          ]
+        },
+        {
+          "name": "tag",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "BoxFront",
+            "BoxBack",
+            "Components",
+            "Customized",
+            "Play",
+            "Miscellaneous",
+            "uncat"
+          ]
+        },
+        {
+          "name": "license",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "reuse",
+            "commercial",
+            "modify"
+          ]
+        },
+        {
+          "name": "languageid",
+          "in": "query",
+          "type": "string"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek item (thing) id, positive integer; Catan is 13",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "13"
+        },
+        {
+          "description": "Media kind; defaults to image",
+          "enum": [
+            "image",
+            "video",
+            "file"
+          ],
+          "in": "query",
+          "name": "type",
+          "type": "string",
+          "x-example": "image"
+        },
+        {
+          "description": "Page size, 1-50",
+          "in": "query",
+          "name": "showcount",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Page number, 1-1000",
+          "in": "query",
+          "name": "pageid",
+          "type": "integer",
+          "x-example": 1
+        },
+        {
+          "description": "Sort order; applies to images, videos and files",
+          "enum": [
+            "hot",
+            "recent"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "hot"
+        },
+        {
+          "description": "Image date interval; image only",
+          "enum": [
+            "alltime",
+            "today",
+            "twodays",
+            "last7",
+            "last30",
+            "year"
+          ],
+          "in": "query",
+          "name": "interval",
+          "type": "string",
+          "x-example": "alltime"
+        },
+        {
+          "description": "Gallery filter. Images: all, game, person, creative. Videos: all, review, session, instructional, interview, unboxing, humor, other. Not valid for files.",
+          "enum": [
+            "all",
+            "game",
+            "person",
+            "creative",
+            "review",
+            "session",
+            "instructional",
+            "interview",
+            "unboxing",
+            "humor",
+            "other"
+          ],
+          "in": "query",
+          "name": "gallery",
+          "type": "string",
+          "x-example": "all"
+        },
+        {
+          "description": "Image category; image only",
+          "enum": [
+            "BoxFront",
+            "BoxBack",
+            "Components",
+            "Customized",
+            "Play",
+            "Miscellaneous",
+            "uncat"
+          ],
+          "in": "query",
+          "name": "tag",
+          "type": "string"
+        },
+        {
+          "description": "Image license filter; image only",
+          "enum": [
+            "reuse",
+            "commercial",
+            "modify"
+          ],
+          "in": "query",
+          "name": "license",
+          "type": "string",
+          "x-example": "commercial"
+        },
+        {
+          "description": "Media language id from boardgamegeek_taxonomy media_video_languages/media_file_languages; video and file only",
+          "in": "query",
+          "name": "languageid",
+          "type": "string",
+          "x-example": "2184"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-recommendations": {
+      "id": "boardgamegeek-recommendations",
+      "method": "GET",
+      "path": "/boardgamegeek/recommendations/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "showcount",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek game id, positive integer; Catan is 13",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "13"
+        },
+        {
+          "description": "Maximum number of recommendations, 1-50",
+          "in": "query",
+          "name": "showcount",
+          "type": "integer",
+          "x-example": 25
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-reviews": {
+      "id": "boardgamegeek-reviews",
+      "method": "GET",
+      "path": "/boardgamegeek/reviews/{type}/{id}",
+      "pathParams": [
+        "type",
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Object type",
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ],
+          "in": "path",
+          "name": "type",
+          "required": true,
+          "type": "string"
+        },
+        {
+          "description": "Object identifier, positive integer; Catan is 13",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "13"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-taxonomy": {
+      "id": "boardgamegeek-taxonomy",
+      "method": "GET",
+      "path": "/boardgamegeek/taxonomy",
+      "pathParams": [],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-thread": {
+      "id": "boardgamegeek-thread",
+      "method": "GET",
+      "path": "/boardgamegeek/thread/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [
+        {
+          "name": "pageid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek thread id, positive integer",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "3782789"
+        },
+        {
+          "description": "Article page number, 1-1000; the source pages articles 25 at a time",
+          "in": "query",
+          "name": "pageid",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-threads": {
+      "id": "boardgamegeek-threads",
+      "method": "GET",
+      "path": "/boardgamegeek/threads",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "objecttype",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ]
+        },
+        {
+          "name": "objectid",
+          "in": "query",
+          "type": "integer",
+          "required": true
+        },
+        {
+          "name": "forumid",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "sort",
+          "in": "query",
+          "type": "string",
+          "enum": [
+            "hot",
+            "recent",
+            "active"
+          ]
+        },
+        {
+          "name": "showcount",
+          "in": "query",
+          "type": "integer"
+        },
+        {
+          "name": "pageid",
+          "in": "query",
+          "type": "integer"
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Object type: thing, family, person, company, property or version. Defaults to thing.",
+          "enum": [
+            "thing",
+            "family",
+            "person",
+            "company",
+            "property",
+            "version"
+          ],
+          "in": "query",
+          "name": "objecttype",
+          "type": "string",
+          "x-example": "thing"
+        },
+        {
+          "description": "Object identifier, positive integer; Catan is 13",
+          "in": "query",
+          "name": "objectid",
+          "required": true,
+          "type": "integer",
+          "x-example": 13
+        },
+        {
+          "description": "Forum id from this route's forums list; unknown ids are ignored upstream, so use a listed id",
+          "in": "query",
+          "name": "forumid",
+          "type": "integer",
+          "x-example": 65
+        },
+        {
+          "description": "Thread sort: hot, recent or active. Defaults to recent.",
+          "enum": [
+            "hot",
+            "recent",
+            "active"
+          ],
+          "in": "query",
+          "name": "sort",
+          "type": "string",
+          "x-example": "recent"
+        },
+        {
+          "description": "Page size, 1-100; the source caps it at 100",
+          "in": "query",
+          "name": "showcount",
+          "type": "integer",
+          "x-example": 25
+        },
+        {
+          "description": "Page number, 1-1000",
+          "in": "query",
+          "name": "pageid",
+          "type": "integer",
+          "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    }
+  }
+}

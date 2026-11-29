@@ -37,7 +37,11 @@ pub struct ModelBoardgamegeekAlternateName {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekArticle {
-    #[serde(rename = "adminStatus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "adminStatus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub admin_status: Option<ModelBoardgamegeekArticleAdminStatus>,
     #[serde(rename = "author", default, skip_serializing_if = "Option::is_none")]
     pub author: Option<i64>,
@@ -45,7 +49,11 @@ pub struct ModelBoardgamegeekArticle {
     pub body: Option<String>,
     #[serde(rename = "bodyXml", default, skip_serializing_if = "Option::is_none")]
     pub body_xml: Option<String>,
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
     #[serde(rename = "collapsed", default, skip_serializing_if = "Option::is_none")]
     pub collapsed: Option<bool>,
@@ -61,9 +69,17 @@ pub struct ModelBoardgamegeekArticle {
     pub links: Option<Vec<ModelBoardgamegeekApilink>>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "rollsCount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rollsCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rolls_count: Option<i64>,
-    #[serde(rename = "rollsEnabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rollsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rolls_enabled: Option<bool>,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<serde_json::Value>,
@@ -77,7 +93,11 @@ pub struct ModelBoardgamegeekArticle {
 pub struct ModelBoardgamegeekArticleAdminStatus {
     #[serde(rename = "stub", default, skip_serializing_if = "Option::is_none")]
     pub stub: Option<String>,
-    #[serde(rename = "visibility", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "visibility",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub visibility: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -85,11 +105,23 @@ pub struct ModelBoardgamegeekArticleAdminStatus {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekBlog {
-    #[serde(rename = "bannerimageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "bannerimageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub bannerimageid: Option<i64>,
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -97,13 +129,21 @@ pub struct ModelBoardgamegeekBlog {
     pub id: Option<String>,
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
     pub images: Option<serde_json::Value>,
-    #[serde(rename = "logoimageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "logoimageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub logoimageid: Option<i64>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "postCount", default, skip_serializing_if = "Option::is_none")]
     pub post_count: Option<i64>,
-    #[serde(rename = "subscriptionCount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "subscriptionCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub subscription_count: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -119,11 +159,23 @@ pub struct ModelBoardgamegeekBlogPost {
     pub body: Option<String>,
     #[serde(rename = "bodyXml", default, skip_serializing_if = "Option::is_none")]
     pub body_xml: Option<String>,
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<serde_json::Value>>,
-    #[serde(rename = "commentsAllowed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "commentsAllowed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub comments_allowed: Option<bool>,
     #[serde(rename = "creator", default, skip_serializing_if = "Option::is_none")]
     pub creator: Option<serde_json::Value>,
@@ -131,13 +183,21 @@ pub struct ModelBoardgamegeekBlogPost {
     pub domains: Option<Vec<String>>,
     #[serde(rename = "editdate", default, skip_serializing_if = "Option::is_none")]
     pub editdate: Option<String>,
-    #[serde(rename = "hasAngularLink", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hasAngularLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_angular_link: Option<bool>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "linkedItems", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "linkedItems",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub linked_items: Option<Vec<serde_json::Value>>,
     #[serde(rename = "links", default, skip_serializing_if = "Option::is_none")]
     pub links: Option<Vec<ModelBoardgamegeekApilink>>,
@@ -159,11 +219,19 @@ pub struct ModelBoardgamegeekBlogPost {
 pub struct ModelBoardgamegeekBlogPostResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "post", default, skip_serializing_if = "Option::is_none")]
     pub post: Option<ModelBoardgamegeekBlogPost>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -173,7 +241,11 @@ pub struct ModelBoardgamegeekBlogPostResponse {
 pub struct ModelBoardgamegeekBlogPostSummary {
     #[serde(rename = "creator", default, skip_serializing_if = "Option::is_none")]
     pub creator: Option<serde_json::Value>,
-    #[serde(rename = "hasAngularLink", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hasAngularLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_angular_link: Option<bool>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -183,7 +255,11 @@ pub struct ModelBoardgamegeekBlogPostSummary {
     pub image_sets: Option<serde_json::Value>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "numreplies", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numreplies",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numreplies: Option<i64>,
     #[serde(rename = "numthumbs", default, skip_serializing_if = "Option::is_none")]
     pub numthumbs: Option<i64>,
@@ -203,13 +279,21 @@ pub struct ModelBoardgamegeekBlogPostsResponse {
     pub bloggerid: Option<String>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "posts", default, skip_serializing_if = "Option::is_none")]
     pub posts: Option<Vec<ModelBoardgamegeekBlogPostSummary>>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -221,9 +305,17 @@ pub struct ModelBoardgamegeekBlogResponse {
     pub blog: Option<ModelBoardgamegeekBlog>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -235,9 +327,17 @@ pub struct ModelBoardgamegeekBlogsResponse {
     pub blogs: Option<Vec<ModelBoardgamegeekBlog>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "operations", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "operations",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub operations: Option<Vec<serde_json::Value>>,
     #[serde(rename = "pageid", default, skip_serializing_if = "Option::is_none")]
     pub pageid: Option<i64>,
@@ -245,7 +345,11 @@ pub struct ModelBoardgamegeekBlogsResponse {
     pub per_page: Option<i64>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -271,11 +375,19 @@ pub struct ModelBoardgamegeekCardSet {
     pub notes: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "rep_imageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rep_imageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rep_imageid: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -295,15 +407,27 @@ pub struct ModelBoardgamegeekCardType {
     pub name: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
     #[serde(rename = "quantity", default, skip_serializing_if = "Option::is_none")]
     pub quantity: Option<String>,
-    #[serde(rename = "quantity_note", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "quantity_note",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub quantity_note: Option<String>,
-    #[serde(rename = "rep_imageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rep_imageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rep_imageid: Option<String>,
     #[serde(rename = "width", default, skip_serializing_if = "Option::is_none")]
     pub width: Option<String>,
@@ -317,13 +441,25 @@ pub struct ModelBoardgamegeekCardsetsResponse {
     pub card_sets: Option<Vec<ModelBoardgamegeekCardSet>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "hasBaseOrExpansionCardSets", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hasBaseOrExpansionCardSets",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_base_or_expansion_card_sets: Option<bool>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -331,7 +467,11 @@ pub struct ModelBoardgamegeekCardsetsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekDescriptor {
-    #[serde(rename = "displayValue", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "displayValue",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub display_value: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -345,7 +485,11 @@ pub struct ModelBoardgamegeekDynamicInfo {
     pub polls: Option<ModelBoardgamegeekPolls>,
     #[serde(rename = "rankinfo", default, skip_serializing_if = "Option::is_none")]
     pub rankinfo: Option<Vec<ModelBoardgamegeekRankInfo>>,
-    #[serde(rename = "relatedcounts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "relatedcounts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub relatedcounts: Option<ModelBoardgamegeekRelatedCounts>,
     #[serde(rename = "stats", default, skip_serializing_if = "Option::is_none")]
     pub stats: Option<ModelBoardgamegeekDynamicStats>,
@@ -361,45 +505,101 @@ pub struct ModelBoardgamegeekDynamicStats {
     pub avgweight: Option<String>,
     #[serde(rename = "baverage", default, skip_serializing_if = "Option::is_none")]
     pub baverage: Option<String>,
-    #[serde(rename = "numcomments", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numcomments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numcomments: Option<String>,
     #[serde(rename = "numfans", default, skip_serializing_if = "Option::is_none")]
     pub numfans: Option<serde_json::Value>,
-    #[serde(rename = "numgeeklists", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numgeeklists",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numgeeklists: Option<String>,
-    #[serde(rename = "numhasparts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numhasparts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numhasparts: Option<String>,
     #[serde(rename = "numowned", default, skip_serializing_if = "Option::is_none")]
     pub numowned: Option<String>,
     #[serde(rename = "numplays", default, skip_serializing_if = "Option::is_none")]
     pub numplays: Option<serde_json::Value>,
-    #[serde(rename = "numplays_month", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numplays_month",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numplays_month: Option<serde_json::Value>,
-    #[serde(rename = "numpreordered", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numpreordered",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numpreordered: Option<String>,
-    #[serde(rename = "numprevowned", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numprevowned",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numprevowned: Option<String>,
-    #[serde(rename = "numtrading", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numtrading",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numtrading: Option<String>,
-    #[serde(rename = "numwanting", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numwanting",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numwanting: Option<String>,
-    #[serde(rename = "numwantparts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numwantparts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numwantparts: Option<String>,
-    #[serde(rename = "numwanttobuy", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numwanttobuy",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numwanttobuy: Option<String>,
-    #[serde(rename = "numwanttoplay", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numwanttoplay",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numwanttoplay: Option<String>,
-    #[serde(rename = "numweights", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numweights",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numweights: Option<String>,
     #[serde(rename = "numwish", default, skip_serializing_if = "Option::is_none")]
     pub numwish: Option<String>,
-    #[serde(rename = "numwishlistcomments", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numwishlistcomments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numwishlistcomments: Option<String>,
     #[serde(rename = "playmonth", default, skip_serializing_if = "Option::is_none")]
     pub playmonth: Option<String>,
     #[serde(rename = "stddev", default, skip_serializing_if = "Option::is_none")]
     pub stddev: Option<String>,
-    #[serde(rename = "usersrated", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usersrated",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usersrated: Option<String>,
     #[serde(rename = "views", default, skip_serializing_if = "Option::is_none")]
     pub views: Option<String>,
@@ -411,15 +611,27 @@ pub struct ModelBoardgamegeekDynamicStats {
 pub struct ModelBoardgamegeekEntityResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
     pub item: Option<ModelBoardgamegeekItem>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "schema", default, skip_serializing_if = "Option::is_none")]
     pub schema: Option<Vec<ModelBoardgamegeekFieldData>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "stats", default, skip_serializing_if = "Option::is_none")]
     pub stats: Option<ModelBoardgamegeekDynamicInfo>,
@@ -431,35 +643,71 @@ pub struct ModelBoardgamegeekEntityResponse {
 pub struct ModelBoardgamegeekFieldData {
     #[serde(rename = "alternate", default, skip_serializing_if = "Option::is_none")]
     pub alternate: Option<bool>,
-    #[serde(rename = "chain_index", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "chain_index",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub chain_index: Option<Vec<String>>,
-    #[serde(rename = "chain_title", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "chain_title",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub chain_title: Option<String>,
     #[serde(rename = "datatype", default, skip_serializing_if = "Option::is_none")]
     pub datatype: Option<String>,
     #[serde(rename = "fieldname", default, skip_serializing_if = "Option::is_none")]
     pub fieldname: Option<String>,
-    #[serde(rename = "fullcredits", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fullcredits",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fullcredits: Option<bool>,
     #[serde(rename = "keyname", default, skip_serializing_if = "Option::is_none")]
     pub keyname: Option<String>,
     #[serde(rename = "linktype", default, skip_serializing_if = "Option::is_none")]
     pub linktype: Option<String>,
-    #[serde(rename = "lookup_subtype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lookup_subtype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lookup_subtype: Option<String>,
-    #[serde(rename = "other_objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "other_objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub other_objecttype: Option<String>,
-    #[serde(rename = "other_subtype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "other_subtype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub other_subtype: Option<String>,
-    #[serde(rename = "primaryname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "primaryname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub primaryname: Option<bool>,
     #[serde(rename = "required", default, skip_serializing_if = "Option::is_none")]
     pub required: Option<bool>,
-    #[serde(rename = "self_prefix", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "self_prefix",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub self_prefix: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
-    #[serde(rename = "unclickable", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "unclickable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub unclickable: Option<bool>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -467,23 +715,43 @@ pub struct ModelBoardgamegeekFieldData {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekFile {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<serde_json::Value>,
     #[serde(rename = "fileid", default, skip_serializing_if = "Option::is_none")]
     pub fileid: Option<String>,
     #[serde(rename = "filename", default, skip_serializing_if = "Option::is_none")]
     pub filename: Option<String>,
-    #[serde(rename = "filepageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "filepageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub filepageid: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
-    #[serde(rename = "languageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "languageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub languageid: Option<String>,
-    #[serde(rename = "numcomments", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numcomments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numcomments: Option<String>,
-    #[serde(rename = "numpositive", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numpositive",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numpositive: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
@@ -503,9 +771,17 @@ pub struct ModelBoardgamegeekFile {
 pub struct ModelBoardgamegeekForumRef {
     #[serde(rename = "adminonly", default, skip_serializing_if = "Option::is_none")]
     pub adminonly: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
-    #[serde(rename = "displayorder", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "displayorder",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub displayorder: Option<String>,
     #[serde(rename = "forumid", default, skip_serializing_if = "Option::is_none")]
     pub forumid: Option<serde_json::Value>,
@@ -515,17 +791,29 @@ pub struct ModelBoardgamegeekForumRef {
     pub groupid: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
-    #[serde(rename = "lastpostdate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostdate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostdate: Option<String>,
     #[serde(rename = "noposting", default, skip_serializing_if = "Option::is_none")]
     pub noposting: Option<String>,
     #[serde(rename = "numposts", default, skip_serializing_if = "Option::is_none")]
     pub numposts: Option<String>,
-    #[serde(rename = "numthreads", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numthreads",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numthreads: Option<i64>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "title", default, skip_serializing_if = "Option::is_none")]
     pub title: Option<String>,
@@ -537,13 +825,21 @@ pub struct ModelBoardgamegeekForumRef {
 pub struct ModelBoardgamegeekGameResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
     pub item: Option<ModelBoardgamegeekItem>,
     #[serde(rename = "schema", default, skip_serializing_if = "Option::is_none")]
     pub schema: Option<Vec<ModelBoardgamegeekFieldData>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "stats", default, skip_serializing_if = "Option::is_none")]
     pub stats: Option<ModelBoardgamegeekDynamicInfo>,
@@ -567,9 +863,17 @@ pub struct ModelBoardgamegeekGeeklistDetail {
     pub body: Option<String>,
     #[serde(rename = "bodyXml", default, skip_serializing_if = "Option::is_none")]
     pub body_xml: Option<String>,
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
-    #[serde(rename = "commentsAllowed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "commentsAllowed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub comments_allowed: Option<bool>,
     #[serde(rename = "creator", default, skip_serializing_if = "Option::is_none")]
     pub creator: Option<i64>,
@@ -585,13 +889,21 @@ pub struct ModelBoardgamegeekGeeklistDetail {
     pub links: Option<Vec<ModelBoardgamegeekApilink>>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "ordinalDirection", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "ordinalDirection",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub ordinal_direction: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
     #[serde(rename = "private", default, skip_serializing_if = "Option::is_none")]
     pub private: Option<bool>,
-    #[serde(rename = "publicAdditionsAllowed", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "publicAdditionsAllowed",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub public_additions_allowed: Option<bool>,
     #[serde(rename = "sortType", default, skip_serializing_if = "Option::is_none")]
     pub sort_type: Option<String>,
@@ -621,13 +933,21 @@ pub struct ModelBoardgamegeekGeeklistItem {
     pub href: Option<String>,
     #[serde(rename = "id", default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
-    #[serde(rename = "imageOverridden", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "imageOverridden",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub image_overridden: Option<bool>,
     #[serde(rename = "imageid", default, skip_serializing_if = "Option::is_none")]
     pub imageid: Option<serde_json::Value>,
     #[serde(rename = "item", default, skip_serializing_if = "Option::is_none")]
     pub item: Option<ModelBoardgamegeekItemSummary>,
-    #[serde(rename = "linkedImage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "linkedImage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub linked_image: Option<serde_json::Value>,
     #[serde(rename = "links", default, skip_serializing_if = "Option::is_none")]
     pub links: Option<Vec<ModelBoardgamegeekApilink>>,
@@ -635,9 +955,17 @@ pub struct ModelBoardgamegeekGeeklistItem {
     pub listid: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "rollsCount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rollsCount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rolls_count: Option<i64>,
-    #[serde(rename = "rollsEnabled", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rollsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rolls_enabled: Option<bool>,
     #[serde(rename = "stats", default, skip_serializing_if = "Option::is_none")]
     pub stats: Option<ModelBoardgamegeekGeeklistItemStats>,
@@ -653,7 +981,11 @@ pub struct ModelBoardgamegeekGeeklistItemStats {
     pub average: Option<f64>,
     #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
     pub rank: Option<i64>,
-    #[serde(rename = "usersrated", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "usersrated",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub usersrated: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -663,7 +995,11 @@ pub struct ModelBoardgamegeekGeeklistItemStats {
 pub struct ModelBoardgamegeekGeeklistItemsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<ModelBoardgamegeekGeeklistItem>>,
@@ -673,7 +1009,11 @@ pub struct ModelBoardgamegeekGeeklistItemsResponse {
     pub pageid: Option<i64>,
     #[serde(rename = "per_page", default, skip_serializing_if = "Option::is_none")]
     pub per_page: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -685,11 +1025,19 @@ pub struct ModelBoardgamegeekGeeklistItemsResponse {
 pub struct ModelBoardgamegeekGeeklistResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "geeklist", default, skip_serializing_if = "Option::is_none")]
     pub geeklist: Option<ModelBoardgamegeekGeeklistDetail>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -699,11 +1047,19 @@ pub struct ModelBoardgamegeekGeeklistResponse {
 pub struct ModelBoardgamegeekGeeklistSummary {
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
-    #[serde(rename = "lastreplydate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastreplydate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastreplydate: Option<String>,
     #[serde(rename = "numitems", default, skip_serializing_if = "Option::is_none")]
     pub numitems: Option<String>,
-    #[serde(rename = "numrecommend", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numrecommend",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numrecommend: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
@@ -717,7 +1073,11 @@ pub struct ModelBoardgamegeekGeeklistSummary {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekGeeklistsResponse {
-    #[serde(rename = "categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub categories: Option<Vec<ModelBoardgamegeekGeeklistCategoryFilter>>,
     #[serde(rename = "category", default, skip_serializing_if = "Option::is_none")]
     pub category: Option<String>,
@@ -725,13 +1085,21 @@ pub struct ModelBoardgamegeekGeeklistsResponse {
     pub count: Option<i64>,
     #[serde(rename = "end_page", default, skip_serializing_if = "Option::is_none")]
     pub end_page: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "lists", default, skip_serializing_if = "Option::is_none")]
     pub lists: Option<Vec<ModelBoardgamegeekGeeklistSummary>>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "pageid", default, skip_serializing_if = "Option::is_none")]
     pub pageid: Option<i64>,
@@ -739,7 +1107,11 @@ pub struct ModelBoardgamegeekGeeklistsResponse {
     pub showcount: Option<i64>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -751,7 +1123,11 @@ pub struct ModelBoardgamegeekGeeklistsResponse {
 pub struct ModelBoardgamegeekHotnessItem {
     #[serde(rename = "delta", default, skip_serializing_if = "Option::is_none")]
     pub delta: Option<i64>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -765,15 +1141,27 @@ pub struct ModelBoardgamegeekHotnessItem {
     pub name: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
     pub rank: Option<String>,
-    #[serde(rename = "rep_imageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rep_imageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rep_imageid: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "yearpublished", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "yearpublished",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub yearpublished: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -783,15 +1171,27 @@ pub struct ModelBoardgamegeekHotnessItem {
 pub struct ModelBoardgamegeekHotnessResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<ModelBoardgamegeekHotnessItem>>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "showcount", default, skip_serializing_if = "Option::is_none")]
     pub showcount: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -807,13 +1207,29 @@ pub struct ModelBoardgamegeekImage {
     pub imageid: Option<String>,
     #[serde(rename = "imageurl", default, skip_serializing_if = "Option::is_none")]
     pub imageurl: Option<String>,
-    #[serde(rename = "imageurl@2x", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "imageurl@2x",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub imageurl_2x: Option<String>,
-    #[serde(rename = "imageurl_lg", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "imageurl_lg",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub imageurl_lg: Option<String>,
-    #[serde(rename = "numcomments", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numcomments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numcomments: Option<String>,
-    #[serde(rename = "numrecommend", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numrecommend",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numrecommend: Option<i64>,
     #[serde(rename = "user", default, skip_serializing_if = "Option::is_none")]
     pub user: Option<ModelBoardgamegeekUserRef>,
@@ -833,25 +1249,61 @@ pub struct ModelBoardgamegeekImageSet {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekItem {
-    #[serde(rename = "alternatename", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "alternatename",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub alternatename: Option<String>,
-    #[serde(rename = "alternatenames", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "alternatenames",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub alternatenames: Option<Vec<ModelBoardgamegeekAlternateName>>,
-    #[serde(rename = "alternatenamescount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "alternatenamescount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub alternatenamescount: Option<i64>,
-    #[serde(rename = "bggstore_product", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "bggstore_product",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub bggstore_product: Option<serde_json::Value>,
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
     #[serde(rename = "depth", default, skip_serializing_if = "Option::is_none")]
     pub depth: Option<String>,
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
-    #[serde(rename = "dimensions", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "dimensions",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub dimensions: Option<serde_json::Value>,
-    #[serde(rename = "focus_videoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "focus_videoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub focus_videoid: Option<String>,
-    #[serde(rename = "howtoplay_videoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "howtoplay_videoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub howtoplay_videoid: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -861,15 +1313,27 @@ pub struct ModelBoardgamegeekItem {
     pub image_sets: Option<std::collections::BTreeMap<String, ModelBoardgamegeekImageSet>>,
     #[serde(rename = "imageid", default, skip_serializing_if = "Option::is_none")]
     pub imageid: Option<serde_json::Value>,
-    #[serde(rename = "imagepagehref", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "imagepagehref",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub imagepagehref: Option<String>,
     #[serde(rename = "images", default, skip_serializing_if = "Option::is_none")]
     pub images: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "imageurl", default, skip_serializing_if = "Option::is_none")]
     pub imageurl: Option<String>,
-    #[serde(rename = "imageurl@2x", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "imageurl@2x",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub imageurl_2x: Option<String>,
-    #[serde(rename = "instructional_videoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "instructional_videoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub instructional_videoid: Option<String>,
     #[serde(rename = "itemid", default, skip_serializing_if = "Option::is_none")]
     pub itemid: Option<i64>,
@@ -881,87 +1345,215 @@ pub struct ModelBoardgamegeekItem {
     pub labelpl: Option<String>,
     #[serde(rename = "length", default, skip_serializing_if = "Option::is_none")]
     pub length: Option<String>,
-    #[serde(rename = "linkcounts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "linkcounts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub linkcounts: Option<std::collections::BTreeMap<String, i64>>,
-    #[serde(rename = "linkcounts_chain", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "linkcounts_chain",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub linkcounts_chain: Option<std::collections::BTreeMap<String, i64>>,
-    #[serde(rename = "linkedname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "linkedname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub linkedname: Option<String>,
-    #[serde(rename = "linkednameid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "linkednameid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub linkednameid: Option<String>,
     #[serde(rename = "links", default, skip_serializing_if = "Option::is_none")]
     pub links: Option<std::collections::BTreeMap<String, Vec<ModelBoardgamegeekLink>>>,
-    #[serde(rename = "maxplayers", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maxplayers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub maxplayers: Option<String>,
-    #[serde(rename = "maxplaytime", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "maxplaytime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub maxplaytime: Option<String>,
     #[serde(rename = "minage", default, skip_serializing_if = "Option::is_none")]
     pub minage: Option<String>,
-    #[serde(rename = "minplayers", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minplayers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minplayers: Option<String>,
-    #[serde(rename = "minplaytime", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "minplaytime",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub minplaytime: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<i64>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
-    #[serde(rename = "orderenddate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "orderenddate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub orderenddate: Option<String>,
-    #[serde(rename = "orderstartdate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "orderstartdate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub orderstartdate: Option<String>,
     #[serde(rename = "ordertype", default, skip_serializing_if = "Option::is_none")]
     pub ordertype: Option<serde_json::Value>,
     #[serde(rename = "orderurl", default, skip_serializing_if = "Option::is_none")]
     pub orderurl: Option<String>,
-    #[serde(rename = "override_rankable", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "override_rankable",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub override_rankable: Option<i64>,
-    #[serde(rename = "overridedate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "overridedate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub overridedate: Option<String>,
-    #[serde(rename = "playthrough_videoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "playthrough_videoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub playthrough_videoid: Option<String>,
-    #[serde(rename = "primaryname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "primaryname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub primaryname: Option<ModelBoardgamegeekNameRef>,
-    #[serde(rename = "productcode", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "productcode",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub productcode: Option<String>,
-    #[serde(rename = "promoted_ad", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "promoted_ad",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub promoted_ad: Option<serde_json::Value>,
-    #[serde(rename = "releasecomment", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "releasecomment",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub releasecomment: Option<String>,
-    #[serde(rename = "releasedate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "releasedate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub releasedate: Option<String>,
-    #[serde(rename = "releasestatus", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "releasestatus",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub releasestatus: Option<serde_json::Value>,
-    #[serde(rename = "reviews_restricted", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "reviews_restricted",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub reviews_restricted: Option<i64>,
-    #[serde(rename = "secondarynamescount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "secondarynamescount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub secondarynamescount: Option<i64>,
-    #[serde(rename = "short_description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "short_description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub short_description: Option<String>,
-    #[serde(rename = "shortlabel", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shortlabel",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shortlabel: Option<String>,
-    #[serde(rename = "shortlabelpl", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shortlabelpl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shortlabelpl: Option<String>,
-    #[serde(rename = "special_user", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "special_user",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub special_user: Option<ModelBoardgamegeekUserRef>,
     #[serde(rename = "subtype", default, skip_serializing_if = "Option::is_none")]
     pub subtype: Option<String>,
     #[serde(rename = "subtypes", default, skip_serializing_if = "Option::is_none")]
     pub subtypes: Option<Vec<String>>,
-    #[serde(rename = "summary_videoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "summary_videoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub summary_videoid: Option<String>,
-    #[serde(rename = "targetco_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "targetco_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub targetco_url: Option<String>,
-    #[serde(rename = "topimageurl", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "topimageurl",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub topimageurl: Option<String>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
-    #[serde(rename = "versioninfo", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "versioninfo",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub versioninfo: Option<serde_json::Value>,
-    #[serde(rename = "versionname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "versionname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub versionname: Option<String>,
-    #[serde(rename = "walmart_id", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "walmart_id",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub walmart_id: Option<String>,
     #[serde(rename = "website", default, skip_serializing_if = "Option::is_none")]
     pub website: Option<ModelBoardgamegeekWebsite>,
@@ -971,7 +1563,11 @@ pub struct ModelBoardgamegeekItem {
     pub width: Option<String>,
     #[serde(rename = "wiki", default, skip_serializing_if = "Option::is_none")]
     pub wiki: Option<String>,
-    #[serde(rename = "yearpublished", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "yearpublished",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub yearpublished: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -979,11 +1575,23 @@ pub struct ModelBoardgamegeekItem {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekItemSummary {
-    #[serde(rename = "breadcrumbs", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "breadcrumbs",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub breadcrumbs: Option<serde_json::Value>,
-    #[serde(rename = "descriptors", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "descriptors",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub descriptors: Option<Vec<ModelBoardgamegeekDescriptor>>,
-    #[serde(rename = "hasAngularLink", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hasAngularLink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub has_angular_link: Option<bool>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -999,7 +1607,11 @@ pub struct ModelBoardgamegeekItemSummary {
     pub labelpl: Option<String>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    #[serde(rename = "nameSortIndex", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "nameSortIndex",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub name_sort_index: Option<i64>,
     #[serde(rename = "type", default, skip_serializing_if = "Option::is_none")]
     pub type_: Option<String>,
@@ -1019,7 +1631,11 @@ pub struct ModelBoardgamegeekLanguage {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekLink {
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -1029,9 +1645,17 @@ pub struct ModelBoardgamegeekLink {
     pub name: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
-    #[serde(rename = "primarylink", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "primarylink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub primarylink: Option<i64>,
     #[serde(rename = "sortindex", default, skip_serializing_if = "Option::is_none")]
     pub sortindex: Option<String>,
@@ -1057,11 +1681,19 @@ pub struct ModelBoardgamegeekLinkedItem {
     pub name: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "rep_imageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rep_imageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rep_imageid: Option<String>,
     #[serde(rename = "subtype", default, skip_serializing_if = "Option::is_none")]
     pub subtype: Option<String>,
@@ -1073,7 +1705,11 @@ pub struct ModelBoardgamegeekLinkedItem {
 pub struct ModelBoardgamegeekLinksResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "items", default, skip_serializing_if = "Option::is_none")]
     pub items: Option<Vec<ModelBoardgamegeekLinkedItem>>,
@@ -1081,13 +1717,21 @@ pub struct ModelBoardgamegeekLinksResponse {
     pub linktype: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "pageid", default, skip_serializing_if = "Option::is_none")]
     pub pageid: Option<i64>,
     #[serde(rename = "showcount", default, skip_serializing_if = "Option::is_none")]
     pub showcount: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1101,7 +1745,11 @@ pub struct ModelBoardgamegeekMediaResponse {
     pub count: Option<i64>,
     #[serde(rename = "end_page", default, skip_serializing_if = "Option::is_none")]
     pub end_page: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "files", default, skip_serializing_if = "Option::is_none")]
     pub files: Option<Vec<ModelBoardgamegeekFile>>,
@@ -1113,7 +1761,11 @@ pub struct ModelBoardgamegeekMediaResponse {
     pub pageid: Option<i64>,
     #[serde(rename = "showcount", default, skip_serializing_if = "Option::is_none")]
     pub showcount: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "total", default, skip_serializing_if = "Option::is_none")]
     pub total: Option<i64>,
@@ -1131,7 +1783,11 @@ pub struct ModelBoardgamegeekNameRef {
     pub name: Option<String>,
     #[serde(rename = "nameid", default, skip_serializing_if = "Option::is_none")]
     pub nameid: Option<String>,
-    #[serde(rename = "primaryname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "primaryname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub primaryname: Option<String>,
     #[serde(rename = "sortindex", default, skip_serializing_if = "Option::is_none")]
     pub sortindex: Option<String>,
@@ -1153,15 +1809,27 @@ pub struct ModelBoardgamegeekPollRange {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekPolls {
-    #[serde(rename = "boardgameweight", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "boardgameweight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub boardgameweight: Option<ModelBoardgamegeekWeightPoll>,
-    #[serde(rename = "languagedependence", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "languagedependence",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub languagedependence: Option<String>,
     #[serde(rename = "playerage", default, skip_serializing_if = "Option::is_none")]
     pub playerage: Option<String>,
     #[serde(rename = "subdomain", default, skip_serializing_if = "Option::is_none")]
     pub subdomain: Option<String>,
-    #[serde(rename = "userplayers", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "userplayers",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub userplayers: Option<ModelBoardgamegeekUserPlayersPoll>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1171,21 +1839,45 @@ pub struct ModelBoardgamegeekPolls {
 pub struct ModelBoardgamegeekRankInfo {
     #[serde(rename = "baverage", default, skip_serializing_if = "Option::is_none")]
     pub baverage: Option<String>,
-    #[serde(rename = "browsesubtype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "browsesubtype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub browsesubtype: Option<String>,
-    #[serde(rename = "prettyname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "prettyname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub prettyname: Option<String>,
     #[serde(rename = "rank", default, skip_serializing_if = "Option::is_none")]
     pub rank: Option<String>,
-    #[serde(rename = "rankobjectid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rankobjectid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rankobjectid: Option<i64>,
-    #[serde(rename = "rankobjecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "rankobjecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub rankobjecttype: Option<String>,
-    #[serde(rename = "shortprettyname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shortprettyname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shortprettyname: Option<String>,
     #[serde(rename = "subdomain", default, skip_serializing_if = "Option::is_none")]
     pub subdomain: Option<String>,
-    #[serde(rename = "veryshortprettyname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "veryshortprettyname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub veryshortprettyname: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1193,7 +1885,11 @@ pub struct ModelBoardgamegeekRankInfo {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekRecommendation {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "image", default, skip_serializing_if = "Option::is_none")]
     pub image: Option<ModelBoardgamegeekImageSet>,
@@ -1209,7 +1905,11 @@ pub struct ModelBoardgamegeekRecommendation {
     pub rating: Option<f64>,
     #[serde(rename = "topImage", default, skip_serializing_if = "Option::is_none")]
     pub top_image: Option<ModelBoardgamegeekImageSet>,
-    #[serde(rename = "yearpublished", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "yearpublished",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub yearpublished: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1219,7 +1919,11 @@ pub struct ModelBoardgamegeekRecommendation {
 pub struct ModelBoardgamegeekRecommendationsResponse {
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "numrecs", default, skip_serializing_if = "Option::is_none")]
     pub numrecs: Option<i64>,
@@ -1229,7 +1933,11 @@ pub struct ModelBoardgamegeekRecommendationsResponse {
     pub recs: Option<Vec<ModelBoardgamegeekRecommendation>>,
     #[serde(rename = "showcount", default, skip_serializing_if = "Option::is_none")]
     pub showcount: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1253,15 +1961,27 @@ pub struct ModelBoardgamegeekRelatedCounts {
 pub struct ModelBoardgamegeekReview {
     #[serde(rename = "body", default, skip_serializing_if = "Option::is_none")]
     pub body: Option<String>,
-    #[serde(rename = "extvideoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "extvideoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub extvideoid: Option<String>,
     #[serde(rename = "featured", default, skip_serializing_if = "Option::is_none")]
     pub featured: Option<String>,
-    #[serde(rename = "featuredPlacementSponsored", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "featuredPlacementSponsored",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub featured_placement_sponsored: Option<serde_json::Value>,
     #[serde(rename = "forumid", default, skip_serializing_if = "Option::is_none")]
     pub forumid: Option<String>,
-    #[serde(rename = "forumtitle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "forumtitle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub forumtitle: Option<String>,
     #[serde(rename = "forumuid", default, skip_serializing_if = "Option::is_none")]
     pub forumuid: Option<String>,
@@ -1271,19 +1991,39 @@ pub struct ModelBoardgamegeekReview {
     pub gallery: Option<String>,
     #[serde(rename = "hidden", default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<String>,
-    #[serde(rename = "hidefrontpage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hidefrontpage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hidefrontpage: Option<String>,
     #[serde(rename = "imageurl", default, skip_serializing_if = "Option::is_none")]
     pub imageurl: Option<String>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
-    #[serde(rename = "languageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "languageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub languageid: Option<String>,
-    #[serde(rename = "lastpostarticleid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostarticleid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostarticleid: Option<String>,
-    #[serde(rename = "lastpostdate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostdate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostdate: Option<String>,
-    #[serde(rename = "lastpostuserid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostuserid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostuserid: Option<String>,
     #[serde(rename = "linkname", default, skip_serializing_if = "Option::is_none")]
     pub linkname: Option<String>,
@@ -1291,17 +2031,29 @@ pub struct ModelBoardgamegeekReview {
     pub locked: Option<String>,
     #[serde(rename = "numposts", default, skip_serializing_if = "Option::is_none")]
     pub numposts: Option<String>,
-    #[serde(rename = "numrecommend", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numrecommend",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numrecommend: Option<serde_json::Value>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "pin", default, skip_serializing_if = "Option::is_none")]
     pub pin: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "shadowthreadid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shadowthreadid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shadowthreadid: Option<String>,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
@@ -1347,15 +2099,31 @@ pub struct ModelBoardgamegeekReviewShowAll {
 pub struct ModelBoardgamegeekReviewUser {
     #[serde(rename = "avatar", default, skip_serializing_if = "Option::is_none")]
     pub avatar: Option<String>,
-    #[serde(rename = "avatarfile", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "avatarfile",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub avatarfile: Option<String>,
-    #[serde(rename = "avatarurl_md", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "avatarurl_md",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub avatarurl_md: Option<String>,
-    #[serde(rename = "textreviewcount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "textreviewcount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub textreviewcount: Option<i64>,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
-    #[serde(rename = "videoreviewcount", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "videoreviewcount",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub videoreviewcount: Option<i64>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1367,19 +2135,31 @@ pub struct ModelBoardgamegeekReviewsResponse {
     pub count: Option<i64>,
     #[serde(rename = "counts", default, skip_serializing_if = "Option::is_none")]
     pub counts: Option<ModelBoardgamegeekReviewCounts>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "hot", default, skip_serializing_if = "Option::is_none")]
     pub hot: Option<Vec<ModelBoardgamegeekReview>>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "recent", default, skip_serializing_if = "Option::is_none")]
     pub recent: Option<Vec<ModelBoardgamegeekReview>>,
     #[serde(rename = "showall", default, skip_serializing_if = "Option::is_none")]
     pub showall: Option<ModelBoardgamegeekReviewShowAll>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1387,13 +2167,21 @@ pub struct ModelBoardgamegeekReviewsResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekTaxonomyObjectType {
-    #[serde(rename = "link_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "link_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub link_types: Option<Vec<String>>,
     #[serde(rename = "name", default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
     #[serde(rename = "subtypes", default, skip_serializing_if = "Option::is_none")]
     pub subtypes: Option<Vec<String>>,
-    #[serde(rename = "unverified_subtypes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "unverified_subtypes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub unverified_subtypes: Option<Vec<String>>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1401,49 +2189,129 @@ pub struct ModelBoardgamegeekTaxonomyObjectType {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekTaxonomyResponse {
-    #[serde(rename = "blog_sorts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "blog_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub blog_sorts: Option<Vec<String>>,
-    #[serde(rename = "blogpost_sorts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "blogpost_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub blogpost_sorts: Option<Vec<String>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "entity_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "entity_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub entity_types: Option<Vec<String>>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
-    #[serde(rename = "geeklist_categories", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "geeklist_categories",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub geeklist_categories: Option<Vec<String>>,
-    #[serde(rename = "geeklist_sorts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "geeklist_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub geeklist_sorts: Option<Vec<String>>,
-    #[serde(rename = "hotness_object_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hotness_object_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hotness_object_types: Option<Vec<String>>,
-    #[serde(rename = "media_file_languages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_file_languages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_file_languages: Option<Vec<ModelBoardgamegeekLanguage>>,
-    #[serde(rename = "media_galleries", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_galleries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_galleries: Option<Vec<String>>,
-    #[serde(rename = "media_intervals", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_intervals",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_intervals: Option<Vec<String>>,
-    #[serde(rename = "media_licenses", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_licenses",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_licenses: Option<Vec<String>>,
-    #[serde(rename = "media_sorts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_sorts: Option<Vec<String>>,
-    #[serde(rename = "media_tags", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_tags",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_tags: Option<Vec<String>>,
-    #[serde(rename = "media_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_types: Option<Vec<String>>,
-    #[serde(rename = "media_video_galleries", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_video_galleries",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_video_galleries: Option<Vec<String>>,
-    #[serde(rename = "media_video_languages", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "media_video_languages",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub media_video_languages: Option<Vec<ModelBoardgamegeekLanguage>>,
     #[serde(rename = "notes", default, skip_serializing_if = "Option::is_none")]
     pub notes: Option<Vec<String>>,
-    #[serde(rename = "object_types", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "object_types",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub object_types: Option<Vec<ModelBoardgamegeekTaxonomyObjectType>>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
-    #[serde(rename = "thread_sorts", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "thread_sorts",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub thread_sorts: Option<Vec<String>>,
-    #[serde(rename = "verified_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "verified_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub verified_at: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1461,9 +2329,17 @@ pub struct ModelBoardgamegeekThreadCrumb {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekThreadInfo {
-    #[serde(rename = "blocks_ads", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "blocks_ads",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub blocks_ads: Option<bool>,
-    #[serde(rename = "canonical_link", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "canonical_link",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub canonical_link: Option<String>,
     #[serde(rename = "creator", default, skip_serializing_if = "Option::is_none")]
     pub creator: Option<i64>,
@@ -1475,11 +2351,19 @@ pub struct ModelBoardgamegeekThreadInfo {
     pub forumid: Option<String>,
     #[serde(rename = "forumuid", default, skip_serializing_if = "Option::is_none")]
     pub forumuid: Option<String>,
-    #[serde(rename = "frontpinned", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "frontpinned",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub frontpinned: Option<bool>,
     #[serde(rename = "hidden", default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<bool>,
-    #[serde(rename = "hidefrontpage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hidefrontpage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hidefrontpage: Option<bool>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
@@ -1499,7 +2383,11 @@ pub struct ModelBoardgamegeekThreadInfo {
     pub pinned: Option<bool>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "shadowthreadid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shadowthreadid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shadowthreadid: Option<i64>,
     #[serde(rename = "source", default, skip_serializing_if = "Option::is_none")]
     pub source: Option<serde_json::Value>,
@@ -1519,13 +2407,21 @@ pub struct ModelBoardgamegeekThreadResponse {
     pub articles: Option<Vec<ModelBoardgamegeekArticle>>,
     #[serde(rename = "count", default, skip_serializing_if = "Option::is_none")]
     pub count: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "pageid", default, skip_serializing_if = "Option::is_none")]
     pub pageid: Option<i64>,
     #[serde(rename = "per_page", default, skip_serializing_if = "Option::is_none")]
     pub per_page: Option<i64>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "thread", default, skip_serializing_if = "Option::is_none")]
     pub thread: Option<ModelBoardgamegeekThreadInfo>,
@@ -1537,15 +2433,27 @@ pub struct ModelBoardgamegeekThreadResponse {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekThreadSummary {
-    #[serde(rename = "forum_href", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "forum_href",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub forum_href: Option<String>,
-    #[serde(rename = "forum_name", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "forum_name",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub forum_name: Option<String>,
     #[serde(rename = "forumid", default, skip_serializing_if = "Option::is_none")]
     pub forumid: Option<String>,
     #[serde(rename = "forumlink", default, skip_serializing_if = "Option::is_none")]
     pub forumlink: Option<String>,
-    #[serde(rename = "forumtitle", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "forumtitle",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub forumtitle: Option<String>,
     #[serde(rename = "forumuid", default, skip_serializing_if = "Option::is_none")]
     pub forumuid: Option<String>,
@@ -1553,17 +2461,37 @@ pub struct ModelBoardgamegeekThreadSummary {
     pub frontpin: Option<String>,
     #[serde(rename = "hidden", default, skip_serializing_if = "Option::is_none")]
     pub hidden: Option<String>,
-    #[serde(rename = "hidefrontpage", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "hidefrontpage",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub hidefrontpage: Option<String>,
     #[serde(rename = "href", default, skip_serializing_if = "Option::is_none")]
     pub href: Option<String>,
-    #[serde(rename = "lastpostarticleid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostarticleid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostarticleid: Option<String>,
-    #[serde(rename = "lastpostdate", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostdate",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostdate: Option<String>,
-    #[serde(rename = "lastpostuserid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostuserid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostuserid: Option<String>,
-    #[serde(rename = "lastpostusername", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "lastpostusername",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub lastpostusername: Option<String>,
     #[serde(rename = "linkname", default, skip_serializing_if = "Option::is_none")]
     pub linkname: Option<String>,
@@ -1571,25 +2499,53 @@ pub struct ModelBoardgamegeekThreadSummary {
     pub locked: Option<String>,
     #[serde(rename = "numposts", default, skip_serializing_if = "Option::is_none")]
     pub numposts: Option<String>,
-    #[serde(rename = "numrecommend", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numrecommend",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numrecommend: Option<i64>,
-    #[serde(rename = "objecthref", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecthref",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecthref: Option<String>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objectlink", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objectlink",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objectlink: Option<String>,
-    #[serde(rename = "objectname", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objectname",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objectname: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
-    #[serde(rename = "pagination", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "pagination",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub pagination: Option<String>,
     #[serde(rename = "pin", default, skip_serializing_if = "Option::is_none")]
     pub pin: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
-    #[serde(rename = "shadowthreadid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "shadowthreadid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub shadowthreadid: Option<String>,
     #[serde(rename = "subject", default, skip_serializing_if = "Option::is_none")]
     pub subject: Option<String>,
@@ -1609,7 +2565,11 @@ pub struct ModelBoardgamegeekThreadsResponse {
     pub count: Option<i64>,
     #[serde(rename = "end_page", default, skip_serializing_if = "Option::is_none")]
     pub end_page: Option<i64>,
-    #[serde(rename = "fetched_at", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "fetched_at",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub fetched_at: Option<String>,
     #[serde(rename = "forumid", default, skip_serializing_if = "Option::is_none")]
     pub forumid: Option<i64>,
@@ -1617,7 +2577,11 @@ pub struct ModelBoardgamegeekThreadsResponse {
     pub forums: Option<Vec<ModelBoardgamegeekForumRef>>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "pageid", default, skip_serializing_if = "Option::is_none")]
     pub pageid: Option<i64>,
@@ -1625,7 +2589,11 @@ pub struct ModelBoardgamegeekThreadsResponse {
     pub showcount: Option<i64>,
     #[serde(rename = "sort", default, skip_serializing_if = "Option::is_none")]
     pub sort: Option<String>,
-    #[serde(rename = "source_url", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "source_url",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub source_url: Option<String>,
     #[serde(rename = "threads", default, skip_serializing_if = "Option::is_none")]
     pub threads: Option<Vec<ModelBoardgamegeekThreadSummary>>,
@@ -1639,9 +2607,17 @@ pub struct ModelBoardgamegeekThreadsResponse {
 pub struct ModelBoardgamegeekUserPlayersPoll {
     #[serde(rename = "best", default, skip_serializing_if = "Option::is_none")]
     pub best: Option<Vec<ModelBoardgamegeekPollRange>>,
-    #[serde(rename = "recommended", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "recommended",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub recommended: Option<Vec<ModelBoardgamegeekPollRange>>,
-    #[serde(rename = "totalvotes", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "totalvotes",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub totalvotes: Option<String>,
     #[serde(flatten)]
     pub additional: BTreeMap<String, Value>,
@@ -1651,7 +2627,11 @@ pub struct ModelBoardgamegeekUserPlayersPoll {
 pub struct ModelBoardgamegeekUserRef {
     #[serde(rename = "avatar", default, skip_serializing_if = "Option::is_none")]
     pub avatar: Option<String>,
-    #[serde(rename = "avatarfile", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "avatarfile",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub avatarfile: Option<String>,
     #[serde(rename = "username", default, skip_serializing_if = "Option::is_none")]
     pub username: Option<String>,
@@ -1661,11 +2641,19 @@ pub struct ModelBoardgamegeekUserRef {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekVideo {
-    #[serde(rename = "description", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "description",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub description: Option<String>,
     #[serde(rename = "duration", default, skip_serializing_if = "Option::is_none")]
     pub duration: Option<String>,
-    #[serde(rename = "extvideoid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "extvideoid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub extvideoid: Option<String>,
     #[serde(rename = "featured", default, skip_serializing_if = "Option::is_none")]
     pub featured: Option<String>,
@@ -1679,15 +2667,31 @@ pub struct ModelBoardgamegeekVideo {
     pub images: Option<std::collections::BTreeMap<String, String>>,
     #[serde(rename = "language", default, skip_serializing_if = "Option::is_none")]
     pub language: Option<String>,
-    #[serde(rename = "languageid", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "languageid",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub languageid: Option<String>,
-    #[serde(rename = "numcomments", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numcomments",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numcomments: Option<String>,
-    #[serde(rename = "numrecommend", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "numrecommend",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub numrecommend: Option<i64>,
     #[serde(rename = "objectid", default, skip_serializing_if = "Option::is_none")]
     pub objectid: Option<String>,
-    #[serde(rename = "objecttype", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "objecttype",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub objecttype: Option<String>,
     #[serde(rename = "postdate", default, skip_serializing_if = "Option::is_none")]
     pub postdate: Option<String>,
@@ -1717,7 +2721,11 @@ pub struct ModelBoardgamegeekWebsite {
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct ModelBoardgamegeekWeightPoll {
-    #[serde(rename = "averageweight", default, skip_serializing_if = "Option::is_none")]
+    #[serde(
+        rename = "averageweight",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
     pub averageweight: Option<f64>,
     #[serde(rename = "votes", default, skip_serializing_if = "Option::is_none")]
     pub votes: Option<String>,

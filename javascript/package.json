@@ -1,6 +1,6 @@
 {
   "name": "@crawlora-org/boardgamegeek",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Crawlora BoardGameGeek API client with 18 endpoints for public game, geeklist, review, thread, and taxonomy data",
   "homepage": "https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-javascript-homepage",
   "bugs": { "url": "https://github.com/Crawlora-org/crawlora-boardgamegeek/issues" },

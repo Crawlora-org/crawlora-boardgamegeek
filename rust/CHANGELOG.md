@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 — 2026-11-30
+
+- Updated operation contracts: boardgamegeek-blog, boardgamegeek-blogpost, boardgamegeek-blogposts, boardgamegeek-blogs, boardgamegeek-cardsets, boardgamegeek-entity, boardgamegeek-game, boardgamegeek-geeklist, boardgamegeek-geeklist-items, boardgamegeek-geeklists, boardgamegeek-hotness, boardgamegeek-links, boardgamegeek-media, boardgamegeek-recommendations, boardgamegeek-reviews, boardgamegeek-taxonomy, boardgamegeek-thread, boardgamegeek-threads.
+
 ## 0.1.0 — 2026-10-07
 
 - Initial BoardGameGeek platform clients for Crawlora's hosted API across JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust.

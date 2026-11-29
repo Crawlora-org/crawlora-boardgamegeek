@@ -2571,13 +2571,6 @@
             "required": true,
             "type": "string",
             "x-example": "1"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2653,13 +2646,6 @@
             "required": true,
             "type": "string",
             "x-example": "194175"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2744,13 +2730,6 @@
             "name": "bloggerid",
             "type": "integer",
             "x-example": 20607
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2829,13 +2808,6 @@
             "name": "pageid",
             "type": "integer",
             "x-example": 1
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -2905,13 +2877,6 @@
             "required": true,
             "type": "string",
             "x-example": "13"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3001,13 +2966,6 @@
             "required": true,
             "type": "string",
             "x-example": "3"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3083,13 +3041,6 @@
             "required": true,
             "type": "string",
             "x-example": "13"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3165,13 +3116,6 @@
             "required": true,
             "type": "string",
             "x-example": "387123"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3254,13 +3198,6 @@
             "name": "page",
             "type": "integer",
             "x-example": 1
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3388,13 +3325,6 @@
             "name": "pageid",
             "type": "integer",
             "x-example": 1
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3475,13 +3405,6 @@
             "name": "showcount",
             "type": "integer",
             "x-example": 50
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3643,13 +3566,6 @@
             "name": "pageid",
             "type": "integer",
             "x-example": 1
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3831,13 +3747,6 @@
             "name": "languageid",
             "type": "string",
             "x-example": "2184"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -3920,13 +3829,6 @@
             "name": "showcount",
             "type": "integer",
             "x-example": 25
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -4017,13 +3919,6 @@
             "required": true,
             "type": "string",
             "x-example": "13"
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -4085,15 +3980,6 @@
         ],
         "description": "Returns the complete pinned taxonomy this family accepts: the canonical object types and entity types, the live-verified subtypes for each object type (with separately listed unverified subtypes), the verified link types for each object type, and the hotness, media, media-filter and entity enums. Values were verified with anonymous live requests on the date in verified_at and are constants, not live reads. Use it to validate objecttype/linktype combinations before calling the other BoardGameGeek routes.",
         "operationId": "boardgamegeek-taxonomy",
-        "parameters": [
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
-          }
-        ],
         "produces": [
           "application/json"
         ],
@@ -4162,13 +4048,6 @@
             "name": "pageid",
             "type": "integer",
             "x-example": 1
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [
@@ -4292,13 +4171,6 @@
             "name": "pageid",
             "type": "integer",
             "x-example": 1
-          },
-          {
-            "description": "API key required",
-            "in": "header",
-            "name": "x-api-key",
-            "required": true,
-            "type": "string"
           }
         ],
         "produces": [

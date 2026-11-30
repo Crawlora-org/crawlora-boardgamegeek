@@ -1,6 +1,6 @@
 # Crawlora BoardGameGeek API client for PHP (`crawlora/boardgamegeek`)
 
-This PHP package calls Crawlora's hosted BoardGameGeek API at `https://api.crawlora.net/api/v1`. It exposes 18 endpoints covering public game, geeklist, review, thread, and taxonomy data. It does not call or scrape BoardGameGeek directly. Requests require a Crawlora API key and use your Crawlora account's service plan.
+This PHP package calls Crawlora's hosted BoardGameGeek API at `https://api.crawlora.net/api/v1`. It exposes 20 endpoints covering public game, geeklist, review, thread, and taxonomy data. It does not call or scrape BoardGameGeek directly. Requests require a Crawlora API key and use your Crawlora account's service plan.
 
 ## Install
 
@@ -20,7 +20,7 @@ print_r($result);
 $client->close();
 ```
 
-The client uses PHP cURL and JSON. Constructor options are `apiKey`, `baseUrl`, and `timeout`. Call the operation-specific method for direct access to each supported operation, or `request($operationId, $params, $responseType)` to dispatch by operation ID. Set `$responseType` to `text` for raw text output such as transcript formats. The package includes 18 API operations.
+The client uses PHP cURL and JSON. Constructor options are `apiKey`, `baseUrl`, and `timeout`. Call the operation-specific method for direct access to each supported operation, or `request($operationId, $params, $responseType)` to dispatch by operation ID. Set `$responseType` to `text` for raw text output such as transcript formats. The package includes 20 API operations.
 
 ## Supported BoardGameGeek API endpoints
 
@@ -46,5 +46,7 @@ Browse every route included in this Composer package. The [endpoint reference](h
 | `GET` | `/boardgamegeek/taxonomy` | `boardgamegeek-taxonomy` | List BoardGameGeek's object-type, subtype and link-type enums |
 | `GET` | `/boardgamegeek/thread/{id}` | `boardgamegeek-thread` | Get a BoardGameGeek thread and one page of its articles |
 | `GET` | `/boardgamegeek/threads` | `boardgamegeek-threads` | List a BoardGameGeek object's forum threads |
+| `GET` | `/boardgamegeek/user/{id}` | `boardgamegeek-user` | Get a BoardGameGeek member profile |
+| `GET` | `/boardgamegeek/users` | `boardgamegeek-users` | Find a BoardGameGeek member by username |
 
 See [Crawlora](https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-php-homepage), the [API documentation](https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-php-api-docs), and the [PHP client source](https://github.com/Crawlora-org/crawlora-boardgamegeek). The complete operation and parameter reference is in the [platform repository](https://github.com/Crawlora-org/crawlora-boardgamegeek/blob/main/docs/usage.md).

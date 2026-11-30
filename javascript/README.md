@@ -1,7 +1,7 @@
 # @crawlora-org/boardgamegeek — BoardGameGeek API client for JavaScript and TypeScript
 
 JavaScript and TypeScript client for Crawlora's hosted BoardGameGeek API.
-It exposes 18 API endpoints for public game, geeklist, review, thread, and taxonomy data through [Crawlora](https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-javascript-homepage). It does not run a browser or scrape BoardGameGeek locally. A Crawlora account and `CRAWLORA_API_KEY` are required, and API use is billed under your Crawlora account. Crawlora is independent from and not endorsed by BoardGameGeek or its owners.
+It exposes 20 API endpoints for public game, geeklist, review, thread, and taxonomy data through [Crawlora](https://crawlora.net/?utm_source=npm&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-javascript-homepage). It does not run a browser or scrape BoardGameGeek locally. A Crawlora account and `CRAWLORA_API_KEY` are required, and API use is billed under your Crawlora account. Crawlora is independent from and not endorsed by BoardGameGeek or its owners.
 
 ## Install
 
@@ -64,6 +64,8 @@ This package exposes each route below as a direct method and through the `boardg
 | `GET` | `/boardgamegeek/taxonomy` | `boardgamegeek-taxonomy` | List BoardGameGeek's object-type, subtype and link-type enums |
 | `GET` | `/boardgamegeek/thread/{id}` | `boardgamegeek-thread` | Get a BoardGameGeek thread and one page of its articles |
 | `GET` | `/boardgamegeek/threads` | `boardgamegeek-threads` | List a BoardGameGeek object's forum threads |
+| `GET` | `/boardgamegeek/user/{id}` | `boardgamegeek-user` | Get a BoardGameGeek member profile |
+| `GET` | `/boardgamegeek/users` | `boardgamegeek-users` | Find a BoardGameGeek member by username |
 
 ## Configuration
 

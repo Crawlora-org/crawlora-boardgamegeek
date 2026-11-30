@@ -190,6 +190,18 @@ pub struct BoardgamegeekThreadsParams {
     pub pageid: Option<i64>,
 }
 
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct BoardgamegeekUserParams {
+    #[serde(rename = "id", skip_serializing_if = "Option::is_none")]
+    pub id: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, serde::Serialize)]
+pub struct BoardgamegeekUsersParams {
+    #[serde(rename = "username", skip_serializing_if = "Option::is_none")]
+    pub username: Option<String>,
+}
+
 #[derive(Clone)]
 pub struct BoardgamegeekApi {
     pub(crate) inner: Arc<ClientInner>,
@@ -341,6 +353,18 @@ impl BoardgamegeekApi {
     pub async fn threads(&self, params: BoardgamegeekThreadsParams) -> Result<ApiResponse, Error> {
         self.inner
             .call("boardgamegeek-threads", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn user(&self, params: BoardgamegeekUserParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("boardgamegeek-user", &params, RequestOptions::default())
+            .await
+    }
+
+    pub async fn users(&self, params: BoardgamegeekUsersParams) -> Result<ApiResponse, Error> {
+        self.inner
+            .call("boardgamegeek-users", &params, RequestOptions::default())
             .await
     }
 }

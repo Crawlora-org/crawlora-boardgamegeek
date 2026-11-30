@@ -2411,6 +2411,114 @@
       },
       "type": "object"
     },
+    "boardgamegeek.User": {
+      "properties": {
+        "adminBadges": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "avatar": {
+          "type": "object"
+        },
+        "badgeUrls": {
+          "type": "object"
+        },
+        "canonical_link": {
+          "example": "https://boardgamegeek.com/profile/cney",
+          "type": "string"
+        },
+        "city": {
+          "example": "Yorba Linda",
+          "type": "string"
+        },
+        "country": {
+          "example": "United States",
+          "type": "string"
+        },
+        "designerid": {
+          "example": 0,
+          "type": "integer"
+        },
+        "extras": {
+          "description": "Extras carries every upstream key the typed fields above do not model.",
+          "type": "object"
+        },
+        "firstname": {
+          "example": "Christine",
+          "type": "string"
+        },
+        "hideName": {
+          "type": "boolean"
+        },
+        "hideSupporter": {
+          "type": "boolean"
+        },
+        "href": {
+          "example": "/profile/cney",
+          "type": "string"
+        },
+        "id": {
+          "example": "20607",
+          "type": "string"
+        },
+        "isocountry": {
+          "example": "US",
+          "type": "string"
+        },
+        "lastname": {
+          "example": "Ney",
+          "type": "string"
+        },
+        "links": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.APILink"
+          },
+          "type": "array"
+        },
+        "overtext": {
+          "type": "object"
+        },
+        "publisherid": {
+          "example": 0,
+          "type": "integer"
+        },
+        "regdate": {
+          "example": "2004-01-24",
+          "type": "string"
+        },
+        "state": {
+          "example": "California",
+          "type": "string"
+        },
+        "supportYears": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "type": {
+          "example": "user",
+          "type": "string"
+        },
+        "userMicrobadges": {
+          "items": {
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "userid": {
+          "example": 20607,
+          "type": "integer"
+        },
+        "username": {
+          "example": "cney",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
     "boardgamegeek.UserPlayersPoll": {
       "properties": {
         "best": {
@@ -2441,6 +2549,47 @@
         },
         "username": {
           "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.UserResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "user": {
+          "$ref": "#/definitions/boardgamegeek.User"
+        }
+      },
+      "type": "object"
+    },
+    "boardgamegeek.UsersResponse": {
+      "properties": {
+        "count": {
+          "type": "integer"
+        },
+        "fetched_at": {
+          "type": "string"
+        },
+        "source_url": {
+          "type": "string"
+        },
+        "username": {
+          "example": "cney",
+          "type": "string"
+        },
+        "users": {
+          "items": {
+            "$ref": "#/definitions/boardgamegeek.User"
+          },
+          "type": "array"
         }
       },
       "type": "object"
@@ -4220,6 +4369,150 @@
           }
         ],
         "summary": "List a BoardGameGeek object's forum threads",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/user/{id}": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Returns one BoardGameGeek member's public profile by numeric user id, exactly as the source serves it: username, profile href and canonical link, the real first and last name, city, state, country and ISO country the member published, registration date, designer and publisher ids, support years, microbadges, admin badges, avatar and badge image renditions, and any further field the source adds under extras. Use boardgamegeek_users to resolve a username to an id.",
+        "operationId": "boardgamegeek-user",
+        "parameters": [
+          {
+            "description": "BoardGameGeek numeric user id, positive integer; for example 20607",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string",
+            "x-example": "20607"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.UserResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The user id is not a positive integer",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "404": {
+            "description": "No member exists with that id",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Get a BoardGameGeek member profile",
+        "tags": [
+          "boardgamegeek"
+        ]
+      }
+    },
+    "/boardgamegeek/users": {
+      "get": {
+        "consumes": [
+          "application/json"
+        ],
+        "description": "Resolves one BoardGameGeek username to its public member profile. The source matches the whole username case-insensitively (no partial matches, no comma lists) and answers with zero or one profile, each exactly as boardgamegeek_user returns it, real name and location included.",
+        "operationId": "boardgamegeek-users",
+        "parameters": [
+          {
+            "description": "Exact BoardGameGeek username, case-insensitive, at most 64 characters",
+            "in": "query",
+            "name": "username",
+            "required": true,
+            "type": "string",
+            "x-example": "cney"
+          }
+        ],
+        "produces": [
+          "application/json"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "schema": {
+              "allOf": [
+                {
+                  "$ref": "#/definitions/app.Response"
+                },
+                {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/definitions/boardgamegeek.UsersResponse"
+                    }
+                  },
+                  "type": "object"
+                }
+              ]
+            }
+          },
+          "400": {
+            "description": "The username is missing or malformed",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "schema": {
+              "$ref": "#/definitions/app.Response"
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "summary": "Find a BoardGameGeek member by username",
         "tags": [
           "boardgamegeek"
         ]

@@ -1,6 +1,6 @@
 # BoardGameGeek clients for Crawlora
 
-Official Crawlora client packages for the hosted BoardGameGeek API. Access 18 API endpoints covering public game, geeklist, review, thread, and taxonomy data from JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust. These clients call Crawlora's hosted API; they do not scrape BoardGameGeek locally. Requests use your Crawlora account and `CRAWLORA_API_KEY`; service usage follows your account billing plan. Crawlora is independent from and not affiliated with or endorsed by BoardGameGeek or its owners.
+Official Crawlora client packages for the hosted BoardGameGeek API. Access 20 API endpoints covering public game, geeklist, review, thread, and taxonomy data from JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust. These clients call Crawlora's hosted API; they do not scrape BoardGameGeek locally. Requests use your Crawlora account and `CRAWLORA_API_KEY`; service usage follows your account billing plan. Crawlora is independent from and not affiliated with or endorsed by BoardGameGeek or its owners.
 
 ## Language packages
 
@@ -8,7 +8,7 @@ Official Crawlora client packages for the hosted BoardGameGeek API. Access 18 AP
 - Python: [`crawlora-boardgamegeek`](python/README.md)
 - Go: [`github.com/Crawlora-org/crawlora-boardgamegeek`](go.mod)
 - Ruby: [`crawlora-boardgamegeek`](ruby/README.md)
-- Java: [`net.crawlora:crawlora-boardgamegeek:0.2.0`](java/README.md)
+- Java: [`net.crawlora:crawlora-boardgamegeek:0.3.0`](java/README.md)
 - PHP: [`crawlora/boardgamegeek`](php/README.md)
 - Rust: [`crawlora-boardgamegeek`](rust/README.md)
 
@@ -18,7 +18,7 @@ Create an account at [crawlora.net](https://crawlora.net/signup?utm_source=githu
 
 ## API coverage and supported endpoints
 
-The seven language clients provide access to all 18 selected public BoardGameGeek API operations. Search or browse by endpoint path and operation ID below; the [complete API reference](docs/usage.md) adds parameters, enums, and response details.
+The seven language clients provide access to all 20 selected public BoardGameGeek API operations. Search or browse by endpoint path and operation ID below; the [complete API reference](docs/usage.md) adds parameters, enums, and response details.
 
 | Method | Endpoint | API operation | Description |
 | --- | --- | --- | --- |
@@ -40,6 +40,8 @@ The seven language clients provide access to all 18 selected public BoardGameGee
 | `GET` | `/boardgamegeek/taxonomy` | `boardgamegeek-taxonomy` | List BoardGameGeek's object-type, subtype and link-type enums |
 | `GET` | `/boardgamegeek/thread/{id}` | `boardgamegeek-thread` | Get a BoardGameGeek thread and one page of its articles |
 | `GET` | `/boardgamegeek/threads` | `boardgamegeek-threads` | List a BoardGameGeek object's forum threads |
+| `GET` | `/boardgamegeek/user/{id}` | `boardgamegeek-user` | Get a BoardGameGeek member profile |
+| `GET` | `/boardgamegeek/users` | `boardgamegeek-users` | Find a BoardGameGeek member by username |
 
 ## License
 

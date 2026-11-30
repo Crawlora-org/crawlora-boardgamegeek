@@ -2,7 +2,7 @@
 
 Generated from `openapi/public.json`. Deprecated, admin, and internal operations are excluded from this SDK contract.
 
-Total operations: `18`
+Total operations: `20`
 
 | Group | SDK method | Operation ID | HTTP | Params | Auth | Response | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -24,3 +24,5 @@ Total operations: `18`
 | boardgamegeek | `boardgamegeek.taxonomy` | `boardgamegeek-taxonomy` | `GET /boardgamegeek/taxonomy` | none | `ApiKeyAuth` | `BoardgamegeekTaxonomyResponse` |  |
 | boardgamegeek | `boardgamegeek.thread` | `boardgamegeek-thread` | `GET /boardgamegeek/thread/{id}` | `id` (path string required)<br>`pageid` (query number) | `ApiKeyAuth` | `BoardgamegeekThreadResponse` |  |
 | boardgamegeek | `boardgamegeek.threads` | `boardgamegeek-threads` | `GET /boardgamegeek/threads` | `objecttype` (query "thing" \| "family" \| "person" \| "company" \| "property" \| "version")<br>`objectid` (query number required)<br>`forumid` (query number)<br>`sort` (query "hot" \| "recent" \| "active")<br>`showcount` (query number)<br>`pageid` (query number) | `ApiKeyAuth` | `BoardgamegeekThreadsResponse` |  |
+| boardgamegeek | `boardgamegeek.user` | `boardgamegeek-user` | `GET /boardgamegeek/user/{id}` | `id` (path string required) | `ApiKeyAuth` | `BoardgamegeekUserResponse` |  |
+| boardgamegeek | `boardgamegeek.users` | `boardgamegeek-users` | `GET /boardgamegeek/users` | `username` (query string required) | `ApiKeyAuth` | `BoardgamegeekUsersResponse` |  |

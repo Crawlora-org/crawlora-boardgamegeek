@@ -1,6 +1,6 @@
 # Crawlora BoardGameGeek API client for Java
 
-The official Java client for Crawlora's hosted BoardGameGeek API. It exposes 18 endpoints covering public game, geeklist, review, thread, and taxonomy data. Requests use your `x-api-key`; the client does not connect to the upstream site directly.
+The official Java client for Crawlora's hosted BoardGameGeek API. It exposes 20 endpoints covering public game, geeklist, review, thread, and taxonomy data. Requests use your `x-api-key`; the client does not connect to the upstream site directly.
 
 ## Install
 
@@ -8,7 +8,7 @@ The official Java client for Crawlora's hosted BoardGameGeek API. It exposes 18 
 <dependency>
   <groupId>net.crawlora</groupId>
   <artifactId>crawlora-boardgamegeek</artifactId>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
 </dependency>
 ```
 
@@ -55,6 +55,8 @@ Browse every route included in this Java package. The [endpoint reference](https
 | `GET` | `/boardgamegeek/taxonomy` | `boardgamegeek-taxonomy` | List BoardGameGeek's object-type, subtype and link-type enums |
 | `GET` | `/boardgamegeek/thread/{id}` | `boardgamegeek-thread` | Get a BoardGameGeek thread and one page of its articles |
 | `GET` | `/boardgamegeek/threads` | `boardgamegeek-threads` | List a BoardGameGeek object's forum threads |
+| `GET` | `/boardgamegeek/user/{id}` | `boardgamegeek-user` | Get a BoardGameGeek member profile |
+| `GET` | `/boardgamegeek/users` | `boardgamegeek-users` | Find a BoardGameGeek member by username |
 
 ## Links
 

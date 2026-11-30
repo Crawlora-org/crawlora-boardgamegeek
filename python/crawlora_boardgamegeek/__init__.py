@@ -6,10 +6,10 @@ from .operations import OPERATION_COUNT, OPERATION_IDS, PLATFORM
 
 Client = BoardGameGeekClient
 AsyncClient = AsyncBoardGameGeekClient
-__version__ = '0.2.0'
+__version__ = '0.3.0'
 DISPLAY_NAME = 'BoardGameGeek'
 PLATFORM = 'boardgamegeek'
-CONTRACT_REVISION = 'sha256:7746753ef6c347c43b9696e40de8db3b0c70f190f7986dc134ed2114fe4b6ac9'
+CONTRACT_REVISION = 'sha256:eea1a0fe8d8ec5085ce7c7fed91cdab59afc3bf2113f780ff33f2831037ec25c'
 
 __all__ = [
     "BoardGameGeekClient", "AsyncBoardGameGeekClient", "Client", "AsyncClient",

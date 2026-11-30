@@ -3,8 +3,8 @@ require_relative "lib/crawlora/boardgamegeek/version"
 Gem::Specification.new do |spec|
   spec.name = "crawlora-boardgamegeek"
   spec.version = Crawlora::Boardgamegeek::VERSION
-  spec.summary = "BoardGameGeek API client for Crawlora (18 endpoints)"
-  spec.description = "Ruby client for Crawlora's hosted BoardGameGeek API. Covers public game, geeklist, review, thread, and taxonomy data across 18 endpoints."
+  spec.summary = "BoardGameGeek API client for Crawlora (20 endpoints)"
+  spec.description = "Ruby client for Crawlora's hosted BoardGameGeek API. Covers public game, geeklist, review, thread, and taxonomy data across 20 endpoints."
   spec.authors = ["Crawlora"]
   spec.license = "MIT"
   spec.required_ruby_version = ">= 2.6"

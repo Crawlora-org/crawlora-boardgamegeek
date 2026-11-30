@@ -22,7 +22,7 @@ import java.util.TreeSet;
 /** Client for the BoardGameGeek endpoints hosted by Crawlora. */
 public final class Client implements AutoCloseable {
     public static final String DEFAULT_BASE_URL = "https://api.crawlora.net/api/v1";
-    public static final int OPERATION_COUNT = 18;
+    public static final int OPERATION_COUNT = 20;
     public static final List<String> OPERATION_IDS = List.of(
             "boardgamegeek-blog",
             "boardgamegeek-blogpost",
@@ -41,7 +41,9 @@ public final class Client implements AutoCloseable {
             "boardgamegeek-reviews",
             "boardgamegeek-taxonomy",
             "boardgamegeek-thread",
-            "boardgamegeek-threads"
+            "boardgamegeek-threads",
+            "boardgamegeek-user",
+            "boardgamegeek-users"
     );
 
     private static final Map<String, Operation> OPERATIONS;
@@ -65,6 +67,8 @@ public final class Client implements AutoCloseable {
         operations.put("boardgamegeek-taxonomy", new Operation("boardgamegeek-taxonomy", "GET", "/boardgamegeek/taxonomy", Map.of(), List.of("application/json")));
         operations.put("boardgamegeek-thread", new Operation("boardgamegeek-thread", "GET", "/boardgamegeek/thread/{id}", Map.ofEntries(Map.entry("id", new Param("id", "path", true, "string", List.of(), "csv")), Map.entry("pageid", new Param("pageid", "query", false, "integer", List.of(), "csv"))), List.of("application/json")));
         operations.put("boardgamegeek-threads", new Operation("boardgamegeek-threads", "GET", "/boardgamegeek/threads", Map.ofEntries(Map.entry("objecttype", new Param("objecttype", "query", false, "string", List.of("thing", "family", "person", "company", "property", "version"), "csv")), Map.entry("objectid", new Param("objectid", "query", true, "integer", List.of(), "csv")), Map.entry("forumid", new Param("forumid", "query", false, "integer", List.of(), "csv")), Map.entry("sort", new Param("sort", "query", false, "string", List.of("hot", "recent", "active"), "csv")), Map.entry("showcount", new Param("showcount", "query", false, "integer", List.of(), "csv")), Map.entry("pageid", new Param("pageid", "query", false, "integer", List.of(), "csv"))), List.of("application/json")));
+        operations.put("boardgamegeek-user", new Operation("boardgamegeek-user", "GET", "/boardgamegeek/user/{id}", Map.ofEntries(Map.entry("id", new Param("id", "path", true, "string", List.of(), "csv"))), List.of("application/json")));
+        operations.put("boardgamegeek-users", new Operation("boardgamegeek-users", "GET", "/boardgamegeek/users", Map.ofEntries(Map.entry("username", new Param("username", "query", true, "string", List.of(), "csv"))), List.of("application/json")));
         OPERATIONS = Collections.unmodifiableMap(operations);
     }
 
@@ -189,6 +193,8 @@ public final class Client implements AutoCloseable {
     public Object taxonomy(Map<String, ?> params) { return request("boardgamegeek-taxonomy", params); }
     public Object thread(Map<String, ?> params) { return request("boardgamegeek-thread", params); }
     public Object threads(Map<String, ?> params) { return request("boardgamegeek-threads", params); }
+    public Object user(Map<String, ?> params) { return request("boardgamegeek-user", params); }
+    public Object users(Map<String, ?> params) { return request("boardgamegeek-users", params); }
 
     private static String acceptHeader(Operation operation) {
         return operation.produces().isEmpty() ? "application/json" : String.join(", ", operation.produces());

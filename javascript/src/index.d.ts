@@ -103,6 +103,8 @@ export class BoardGameGeekClient extends CrawloraClient {
   taxonomy(params?: OperationParamsMap["boardgamegeek-taxonomy"], options?: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   thread(params: OperationParamsMap["boardgamegeek-thread"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   threads(params: OperationParamsMap["boardgamegeek-threads"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  user(params: OperationParamsMap["boardgamegeek-user"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
+  users(params: OperationParamsMap["boardgamegeek-users"], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   request<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   operation<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   blog(params: OperationParamsMap["boardgamegeek-blog"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
@@ -123,6 +125,8 @@ export class BoardGameGeekClient extends CrawloraClient {
   taxonomy(params?: OperationParamsMap["boardgamegeek-taxonomy"], options?: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   thread(params: OperationParamsMap["boardgamegeek-thread"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
   threads(params: OperationParamsMap["boardgamegeek-threads"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  user(params: OperationParamsMap["boardgamegeek-user"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
+  users(params: OperationParamsMap["boardgamegeek-users"], options: CrawloraRequestOptions & { responseType: "text" }): Promise<string>;
 
   request<I extends OperationId>(operationId: I, params: OperationParamsMap[I], options: CrawloraRequestOptions & { responseType: "stream" }): Promise<Response>;
   request<I extends OperationId>(operationId: I, ...args: OperationRequestArgs<I>): Promise<OperationResponseMap[I]>;
@@ -146,6 +150,8 @@ export class BoardGameGeekClient extends CrawloraClient {
   taxonomy(...args: OperationRequestArgs<"boardgamegeek-taxonomy">): Promise<OperationResponseMap["boardgamegeek-taxonomy"]>;
   thread(...args: OperationRequestArgs<"boardgamegeek-thread">): Promise<OperationResponseMap["boardgamegeek-thread"]>;
   threads(...args: OperationRequestArgs<"boardgamegeek-threads">): Promise<OperationResponseMap["boardgamegeek-threads"]>;
+  user(...args: OperationRequestArgs<"boardgamegeek-user">): Promise<OperationResponseMap["boardgamegeek-user"]>;
+  users(...args: OperationRequestArgs<"boardgamegeek-users">): Promise<OperationResponseMap["boardgamegeek-users"]>;
 }
 export { BoardGameGeekClient as Client };
 export const operations: Record<string, OperationDefinition>;

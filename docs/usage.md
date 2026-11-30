@@ -1,8 +1,8 @@
 # BoardGameGeek API endpoint reference and client usage
 
-This reference lists all 18 public BoardGameGeek API endpoints exposed by the JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust clients, including the `@crawlora-org/boardgamegeek`, `crawlora-boardgamegeek`, and `crawlora-boardgamegeek` packages. The clients call Crawlora's hosted API. Set `CRAWLORA_API_KEY` to a key for your Crawlora account before making requests. Service usage is billed under that account. These clients do not run a browser or scrape BoardGameGeek locally; Crawlora is independent from and not endorsed by BoardGameGeek or its owners.
+This reference lists all 20 public BoardGameGeek API endpoints exposed by the JavaScript/TypeScript, Python, Go, Ruby, Java, PHP, and Rust clients, including the `@crawlora-org/boardgamegeek`, `crawlora-boardgamegeek`, and `crawlora-boardgamegeek` packages. The clients call Crawlora's hosted API. Set `CRAWLORA_API_KEY` to a key for your Crawlora account before making requests. Service usage is billed under that account. These clients do not run a browser or scrape BoardGameGeek locally; Crawlora is independent from and not endorsed by BoardGameGeek or its owners.
 
-The package tracks the public API contract revision `sha256:7746753ef6c347c43b9696e40de8db3b0c70f190f7986dc134ed2114fe4b6ac9` bundled with release `0.2.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
+The package tracks the public API contract revision `sha256:eea1a0fe8d8ec5085ce7c7fed91cdab59afc3bf2113f780ff33f2831037ec25c` bundled with release `0.3.0`. Maintainers can preview daily contract updates with the repository's `Sync live API contract` workflow; unchanged contracts do not produce package releases.
 
 All language packages expose the selected public API operations in the bundled contract. JavaScript uses camelCase methods, Python and Rust use snake_case methods. JavaScript, Python, and Rust methods are grouped under `boardgamegeek`; Rust uses typed parameter structs and returns the complete HTTP response.
 
@@ -40,6 +40,8 @@ Required and optional parameter names below come from this package's generated O
 | `taxonomy` | `taxonomy` | `boardgamegeek.taxonomy` | `GET /boardgamegeek/taxonomy` | — | List BoardGameGeek's object-type, subtype and link-type enums |
 | `thread` | `thread` | `boardgamegeek.thread` | `GET /boardgamegeek/thread/{id}` | `id` (path, required), `pageid` (query, optional) | Get a BoardGameGeek thread and one page of its articles |
 | `threads` | `threads` | `boardgamegeek.threads` | `GET /boardgamegeek/threads` | `objecttype` (query, optional; values: `thing`, `family`, `person`, `company`, `property`, `version`), `objectid` (query, required), `forumid` (query, optional), `sort` (query, optional; values: `hot`, `recent`, `active`), `showcount` (query, optional), `pageid` (query, optional) | List a BoardGameGeek object's forum threads |
+| `user` | `user` | `boardgamegeek.user` | `GET /boardgamegeek/user/{id}` | `id` (path, required) | Get a BoardGameGeek member profile |
+| `users` | `users` | `boardgamegeek.users` | `GET /boardgamegeek/users` | `username` (query, required) | Find a BoardGameGeek member by username |
 
 ## Client forms
 

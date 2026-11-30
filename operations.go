@@ -47,10 +47,12 @@ var operations = map[string]operationDefinition{
 	"boardgamegeek-taxonomy":        operationDefinition{Method: "GET", Path: "/boardgamegeek/taxonomy", PathParams: nil, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boardgamegeek-thread":          operationDefinition{Method: "GET", Path: "/boardgamegeek/thread/{id}", PathParams: []string{"id"}, QueryParams: []parameterDefinition{parameterDefinition{Name: "pageid", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 	"boardgamegeek-threads":         operationDefinition{Method: "GET", Path: "/boardgamegeek/threads", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "objecttype", In: "query", Type: "string", Enum: []string{"thing", "family", "person", "company", "property", "version"}}, parameterDefinition{Name: "objectid", In: "query", Type: "integer", Required: true}, parameterDefinition{Name: "forumid", In: "query", Type: "integer"}, parameterDefinition{Name: "sort", In: "query", Type: "string", Enum: []string{"hot", "recent", "active"}}, parameterDefinition{Name: "showcount", In: "query", Type: "integer"}, parameterDefinition{Name: "pageid", In: "query", Type: "integer"}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"boardgamegeek-user":            operationDefinition{Method: "GET", Path: "/boardgamegeek/user/{id}", PathParams: []string{"id"}, QueryParams: nil, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
+	"boardgamegeek-users":           operationDefinition{Method: "GET", Path: "/boardgamegeek/users", PathParams: nil, QueryParams: []parameterDefinition{parameterDefinition{Name: "username", In: "query", Type: "string", Required: true}}, Produces: []string{"application/json"}, Security: []string{"ApiKeyAuth"}},
 }
 
 // OperationCount reports how many selected-platform operations this module exposes.
-const OperationCount = 18
+const OperationCount = 20
 
 // OperationIDs returns the selected operation IDs in stable sorted order.
 func OperationIDs() []string {
@@ -150,4 +152,14 @@ func (c *Client) Thread(ctx context.Context, params Params) (any, error) {
 // Threads calls the boardgamegeek-threads operation.
 func (c *Client) Threads(ctx context.Context, params Params) (any, error) {
 	return c.Call(ctx, "boardgamegeek-threads", params)
+}
+
+// User calls the boardgamegeek-user operation.
+func (c *Client) User(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "boardgamegeek-user", params)
+}
+
+// Users calls the boardgamegeek-users operation.
+func (c *Client) Users(ctx context.Context, params Params) (any, error) {
+	return c.Call(ctx, "boardgamegeek-users", params)
 }

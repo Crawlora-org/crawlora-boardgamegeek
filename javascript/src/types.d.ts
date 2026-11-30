@@ -9,6 +9,54 @@ export interface ModelAppResponse {
   "msg"?: unknown;
 }
 
+export interface ModelBoardgamegeekUsersResponse {
+  "count"?: number;
+  "fetched_at"?: string;
+  "source_url"?: string;
+  "username"?: string;
+  "users"?: Array<ModelBoardgamegeekUser>;
+}
+
+export interface ModelBoardgamegeekUser {
+  "adminBadges"?: Array<Record<string, unknown>>;
+  "avatar"?: Record<string, unknown>;
+  "badgeUrls"?: Record<string, unknown>;
+  "canonical_link"?: string;
+  "city"?: string;
+  "country"?: string;
+  "designerid"?: number;
+  "extras"?: Record<string, unknown>;
+  "firstname"?: string;
+  "hideName"?: boolean;
+  "hideSupporter"?: boolean;
+  "href"?: string;
+  "id"?: string;
+  "isocountry"?: string;
+  "lastname"?: string;
+  "links"?: Array<ModelBoardgamegeekApilink>;
+  "overtext"?: Record<string, unknown>;
+  "publisherid"?: number;
+  "regdate"?: string;
+  "state"?: string;
+  "supportYears"?: Array<string>;
+  "type"?: string;
+  "userMicrobadges"?: Array<Record<string, unknown>>;
+  "userid"?: number;
+  "username"?: string;
+}
+
+export interface ModelBoardgamegeekApilink {
+  "rel"?: string;
+  "uri"?: string;
+}
+
+export interface ModelBoardgamegeekUserResponse {
+  "count"?: number;
+  "fetched_at"?: string;
+  "source_url"?: string;
+  "user"?: ModelBoardgamegeekUser;
+}
+
 export interface ModelBoardgamegeekThreadsResponse {
   "count"?: number;
   "end_page"?: number;
@@ -118,11 +166,6 @@ export interface ModelBoardgamegeekThreadInfo {
   "subject"?: string;
   "threadid"?: number;
   "type"?: string;
-}
-
-export interface ModelBoardgamegeekApilink {
-  "rel"?: string;
-  "uri"?: string;
 }
 
 export interface ModelBoardgamegeekThreadCrumb {
@@ -984,6 +1027,16 @@ export interface BoardgamegeekThreadsParams {
   "pageid"?: number;
 }
 
+export type BoardgamegeekUserResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekUserResponse }>;
+export interface BoardgamegeekUserParams {
+  "id": string;
+}
+
+export type BoardgamegeekUsersResponse = CrawloraResponse<ModelAppResponse & { "data"?: ModelBoardgamegeekUsersResponse }>;
+export interface BoardgamegeekUsersParams {
+  "username": string;
+}
+
 export interface BoardgamegeekService {
   blog<T = BoardgamegeekBlogResponse>(params: BoardgamegeekBlogParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   blogpost<T = BoardgamegeekBlogpostResponse>(params: BoardgamegeekBlogpostParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
@@ -1003,6 +1056,8 @@ export interface BoardgamegeekService {
   taxonomy<T = BoardgamegeekTaxonomyResponse>(params?: BoardgamegeekTaxonomyParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   thread<T = BoardgamegeekThreadResponse>(params: BoardgamegeekThreadParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
   threads<T = BoardgamegeekThreadsResponse>(params: BoardgamegeekThreadsParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  user<T = BoardgamegeekUserResponse>(params: BoardgamegeekUserParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
+  users<T = BoardgamegeekUsersResponse>(params: BoardgamegeekUsersParams, options?: import('./index.js').CrawloraRequestOptions): Promise<T>;
 }
 
 export interface CrawloraGeneratedGroups {
@@ -1028,6 +1083,8 @@ export interface OperationParamsMap {
   "boardgamegeek-taxonomy": BoardgamegeekTaxonomyParams;
   "boardgamegeek-thread": BoardgamegeekThreadParams;
   "boardgamegeek-threads": BoardgamegeekThreadsParams;
+  "boardgamegeek-user": BoardgamegeekUserParams;
+  "boardgamegeek-users": BoardgamegeekUsersParams;
 }
 
 export interface OperationResponseMap {
@@ -1049,6 +1106,8 @@ export interface OperationResponseMap {
   "boardgamegeek-taxonomy": BoardgamegeekTaxonomyResponse;
   "boardgamegeek-thread": BoardgamegeekThreadResponse;
   "boardgamegeek-threads": BoardgamegeekThreadsResponse;
+  "boardgamegeek-user": BoardgamegeekUserResponse;
+  "boardgamegeek-users": BoardgamegeekUsersResponse;
 }
 
 export interface OperationRequiredParamsMap {
@@ -1070,6 +1129,8 @@ export interface OperationRequiredParamsMap {
   "boardgamegeek-taxonomy": false;
   "boardgamegeek-thread": true;
   "boardgamegeek-threads": true;
+  "boardgamegeek-user": true;
+  "boardgamegeek-users": true;
 }
 
 export type OperationId = keyof OperationParamsMap;
@@ -1097,7 +1158,9 @@ export type OperationIdLiteral =
   | "boardgamegeek-reviews"
   | "boardgamegeek-taxonomy"
   | "boardgamegeek-thread"
-  | "boardgamegeek-threads";
+  | "boardgamegeek-threads"
+  | "boardgamegeek-user"
+  | "boardgamegeek-users";
 
 export declare const OperationIds: Readonly<{
   BoardgamegeekBlog: "boardgamegeek-blog";
@@ -1118,4 +1181,6 @@ export declare const OperationIds: Readonly<{
   BoardgamegeekTaxonomy: "boardgamegeek-taxonomy";
   BoardgamegeekThread: "boardgamegeek-thread";
   BoardgamegeekThreads: "boardgamegeek-threads";
+  BoardgamegeekUser: "boardgamegeek-user";
+  BoardgamegeekUsers: "boardgamegeek-users";
 }>;

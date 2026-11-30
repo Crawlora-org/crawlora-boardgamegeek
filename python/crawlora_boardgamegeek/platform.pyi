@@ -34,6 +34,54 @@ ModelAppResponse = TypedDict('ModelAppResponse', {
     'msg': NotRequired[Any],
 }, total=False)
 
+ModelBoardgamegeekUsersResponse = TypedDict('ModelBoardgamegeekUsersResponse', {
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'source_url': NotRequired[str],
+    'username': NotRequired[str],
+    'users': NotRequired[list[ModelBoardgamegeekUser]],
+}, total=False)
+
+ModelBoardgamegeekUser = TypedDict('ModelBoardgamegeekUser', {
+    'adminBadges': NotRequired[list[dict[str, Any]]],
+    'avatar': NotRequired[dict[str, Any]],
+    'badgeUrls': NotRequired[dict[str, Any]],
+    'canonical_link': NotRequired[str],
+    'city': NotRequired[str],
+    'country': NotRequired[str],
+    'designerid': NotRequired[int],
+    'extras': NotRequired[dict[str, Any]],
+    'firstname': NotRequired[str],
+    'hideName': NotRequired[bool],
+    'hideSupporter': NotRequired[bool],
+    'href': NotRequired[str],
+    'id': NotRequired[str],
+    'isocountry': NotRequired[str],
+    'lastname': NotRequired[str],
+    'links': NotRequired[list[ModelBoardgamegeekApilink]],
+    'overtext': NotRequired[dict[str, Any]],
+    'publisherid': NotRequired[int],
+    'regdate': NotRequired[str],
+    'state': NotRequired[str],
+    'supportYears': NotRequired[list[str]],
+    'type': NotRequired[str],
+    'userMicrobadges': NotRequired[list[dict[str, Any]]],
+    'userid': NotRequired[int],
+    'username': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekApilink = TypedDict('ModelBoardgamegeekApilink', {
+    'rel': NotRequired[str],
+    'uri': NotRequired[str],
+}, total=False)
+
+ModelBoardgamegeekUserResponse = TypedDict('ModelBoardgamegeekUserResponse', {
+    'count': NotRequired[int],
+    'fetched_at': NotRequired[str],
+    'source_url': NotRequired[str],
+    'user': NotRequired[ModelBoardgamegeekUser],
+}, total=False)
+
 ModelBoardgamegeekThreadsResponse = TypedDict('ModelBoardgamegeekThreadsResponse', {
     'count': NotRequired[int],
     'end_page': NotRequired[int],
@@ -143,11 +191,6 @@ ModelBoardgamegeekThreadInfo = TypedDict('ModelBoardgamegeekThreadInfo', {
     'subject': NotRequired[str],
     'threadid': NotRequired[int],
     'type': NotRequired[str],
-}, total=False)
-
-ModelBoardgamegeekApilink = TypedDict('ModelBoardgamegeekApilink', {
-    'rel': NotRequired[str],
-    'uri': NotRequired[str],
 }, total=False)
 
 ModelBoardgamegeekThreadCrumb = TypedDict('ModelBoardgamegeekThreadCrumb', {
@@ -1063,6 +1106,22 @@ BoardgamegeekThreadsParams = TypedDict('BoardgamegeekThreadsParams', {
     'pageid': NotRequired[int],
 }, total=False)
 
+BoardgamegeekUserResponse = Any
+BoardgamegeekUserParams = TypedDict('BoardgamegeekUserParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'id': Required[str],
+}, total=False)
+
+BoardgamegeekUsersResponse = Any
+BoardgamegeekUsersParams = TypedDict('BoardgamegeekUsersParams', {
+    '_response_type': NotRequired[ResponseType],
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    'username': Required[str],
+}, total=False)
+
 class BoardgamegeekGroup:
     @overload
     def blog(self, **params: Unpack[BoardgamegeekBlogStreamParams]) -> BinaryIO: ...
@@ -1172,6 +1231,18 @@ class BoardgamegeekGroup:
     def threads(self, **params: Unpack[BoardgamegeekThreadsTextResponseParams]) -> str: ...
     @overload
     def threads(self, **params: Unpack[BoardgamegeekThreadsDefaultParams]) -> BoardgamegeekThreadsResponse: ...
+    @overload
+    def user(self, **params: Unpack[BoardgamegeekUserStreamParams]) -> BinaryIO: ...
+    @overload
+    def user(self, **params: Unpack[BoardgamegeekUserTextResponseParams]) -> str: ...
+    @overload
+    def user(self, **params: Unpack[BoardgamegeekUserDefaultParams]) -> BoardgamegeekUserResponse: ...
+    @overload
+    def users(self, **params: Unpack[BoardgamegeekUsersStreamParams]) -> BinaryIO: ...
+    @overload
+    def users(self, **params: Unpack[BoardgamegeekUsersTextResponseParams]) -> str: ...
+    @overload
+    def users(self, **params: Unpack[BoardgamegeekUsersDefaultParams]) -> BoardgamegeekUsersResponse: ...
 
 OperationId = Literal[
     'boardgamegeek-blog',
@@ -1192,6 +1263,8 @@ OperationId = Literal[
     'boardgamegeek-taxonomy',
     'boardgamegeek-thread',
     'boardgamegeek-threads',
+    'boardgamegeek-user',
+    'boardgamegeek-users',
 ]
 
 class CrawloraClient:
@@ -1495,6 +1568,30 @@ class CrawloraClient:
     @overload
     def operation(
         self,
+        operation_id: Literal['boardgamegeek-user'],
+        params: BoardgamegeekUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardgamegeekUserResponse: ...
+    @overload
+    def operation(
+        self,
+        operation_id: Literal['boardgamegeek-users'],
+        params: BoardgamegeekUsersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardgamegeekUsersResponse: ...
+    @overload
+    def operation(
+        self,
         operation_id: str,
         params: Mapping[str, Any] | None = ...,
         *,
@@ -1723,6 +1820,30 @@ class CrawloraClient:
     @overload
     def request(
         self,
+        operation_id: Literal['boardgamegeek-user'],
+        params: BoardgamegeekUserParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardgamegeekUserResponse: ...
+    @overload
+    def request(
+        self,
+        operation_id: Literal['boardgamegeek-users'],
+        params: BoardgamegeekUsersParams,
+        *,
+        response_type: ResponseType = ...,
+        timeout: float | None = ...,
+        headers: Mapping[str, str] | None = ...,
+        retries: int | None = ...,
+        retry_predicate: Callable[[int, BaseException | None], bool] | None = ...,
+    ) -> BoardgamegeekUsersResponse: ...
+    @overload
+    def request(
+        self,
         operation_id: str,
         params: Mapping[str, Any] | None = ...,
         *,
@@ -1867,6 +1988,18 @@ class BoardGameGeekClient(CrawloraClient):
     def threads(self, **params: Unpack[BoardgamegeekThreadsTextResponseParams]) -> str: ...
     @overload
     def threads(self, **params: Unpack[BoardgamegeekThreadsDefaultParams]) -> BoardgamegeekThreadsResponse: ...
+    @overload
+    def user(self, **params: Unpack[BoardgamegeekUserStreamParams]) -> BinaryIO: ...
+    @overload
+    def user(self, **params: Unpack[BoardgamegeekUserTextResponseParams]) -> str: ...
+    @overload
+    def user(self, **params: Unpack[BoardgamegeekUserDefaultParams]) -> BoardgamegeekUserResponse: ...
+    @overload
+    def users(self, **params: Unpack[BoardgamegeekUsersStreamParams]) -> BinaryIO: ...
+    @overload
+    def users(self, **params: Unpack[BoardgamegeekUsersTextResponseParams]) -> str: ...
+    @overload
+    def users(self, **params: Unpack[BoardgamegeekUsersDefaultParams]) -> BoardgamegeekUsersResponse: ...
 
 class AsyncBoardGameGeekClient(AsyncCrawloraClient):
     async def __aenter__(self) -> AsyncBoardGameGeekClient: ...
@@ -1979,6 +2112,18 @@ class AsyncBoardGameGeekClient(AsyncCrawloraClient):
     async def threads(self, **params: Unpack[BoardgamegeekThreadsTextResponseParams]) -> str: ...
     @overload
     async def threads(self, **params: Unpack[BoardgamegeekThreadsDefaultParams]) -> BoardgamegeekThreadsResponse: ...
+    @overload
+    async def user(self, **params: Unpack[BoardgamegeekUserStreamParams]) -> BinaryIO: ...
+    @overload
+    async def user(self, **params: Unpack[BoardgamegeekUserTextResponseParams]) -> str: ...
+    @overload
+    async def user(self, **params: Unpack[BoardgamegeekUserDefaultParams]) -> BoardgamegeekUserResponse: ...
+    @overload
+    async def users(self, **params: Unpack[BoardgamegeekUsersStreamParams]) -> BinaryIO: ...
+    @overload
+    async def users(self, **params: Unpack[BoardgamegeekUsersTextResponseParams]) -> str: ...
+    @overload
+    async def users(self, **params: Unpack[BoardgamegeekUsersDefaultParams]) -> BoardgamegeekUsersResponse: ...
 
 class _AsyncBoardgamegeekGroup:
     @overload
@@ -2089,6 +2234,18 @@ class _AsyncBoardgamegeekGroup:
     async def threads(self, **params: Unpack[BoardgamegeekThreadsTextResponseParams]) -> str: ...
     @overload
     async def threads(self, **params: Unpack[BoardgamegeekThreadsDefaultParams]) -> BoardgamegeekThreadsResponse: ...
+    @overload
+    async def user(self, **params: Unpack[BoardgamegeekUserStreamParams]) -> BinaryIO: ...
+    @overload
+    async def user(self, **params: Unpack[BoardgamegeekUserTextResponseParams]) -> str: ...
+    @overload
+    async def user(self, **params: Unpack[BoardgamegeekUserDefaultParams]) -> BoardgamegeekUserResponse: ...
+    @overload
+    async def users(self, **params: Unpack[BoardgamegeekUsersStreamParams]) -> BinaryIO: ...
+    @overload
+    async def users(self, **params: Unpack[BoardgamegeekUsersTextResponseParams]) -> str: ...
+    @overload
+    async def users(self, **params: Unpack[BoardgamegeekUsersDefaultParams]) -> BoardgamegeekUsersResponse: ...
 
 BoardgamegeekBlogDefaultParams = TypedDict('BoardgamegeekBlogDefaultParams', {
     '_timeout': NotRequired[float],
@@ -2556,4 +2713,46 @@ BoardgamegeekThreadsStreamParams = TypedDict('BoardgamegeekThreadsStreamParams',
     'sort': NotRequired[Literal['hot', 'recent', 'active']],
     'showcount': NotRequired[int],
     'pageid': NotRequired[int],
+}, total=False)
+
+BoardgamegeekUserDefaultParams = TypedDict('BoardgamegeekUserDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'id': Required[str],
+}, total=False)
+
+BoardgamegeekUserTextResponseParams = TypedDict('BoardgamegeekUserTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'id': Required[str],
+}, total=False)
+
+BoardgamegeekUserStreamParams = TypedDict('BoardgamegeekUserStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'id': Required[str],
+}, total=False)
+
+BoardgamegeekUsersDefaultParams = TypedDict('BoardgamegeekUsersDefaultParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': NotRequired[Literal["auto", "json"]],
+    'username': Required[str],
+}, total=False)
+
+BoardgamegeekUsersTextResponseParams = TypedDict('BoardgamegeekUsersTextResponseParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["text"]],
+    'username': Required[str],
+}, total=False)
+
+BoardgamegeekUsersStreamParams = TypedDict('BoardgamegeekUsersStreamParams', {
+    '_timeout': NotRequired[float],
+    '_headers': NotRequired[Mapping[str, str]],
+    '_response_type': Required[Literal["stream"]],
+    'username': Required[str],
 }, total=False)

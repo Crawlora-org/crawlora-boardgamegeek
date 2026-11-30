@@ -1,6 +1,6 @@
 # Crawlora BoardGameGeek API client for Ruby (`crawlora-boardgamegeek`)
 
-This Ruby gem calls Crawlora's hosted BoardGameGeek API at `https://api.crawlora.net/api/v1`. It exposes 18 endpoints covering public game, geeklist, review, thread, and taxonomy data; it does not call or scrape BoardGameGeek directly. Requests require your Crawlora API key and use your account's service plan.
+This Ruby gem calls Crawlora's hosted BoardGameGeek API at `https://api.crawlora.net/api/v1`. It exposes 20 endpoints covering public game, geeklist, review, thread, and taxonomy data; it does not call or scrape BoardGameGeek directly. Requests require your Crawlora API key and use your account's service plan.
 
 ## Install
 
@@ -20,7 +20,7 @@ puts result
 client.close
 ```
 
-Use an operation-specific method for normal calls. `request(operation_id, params = {}, response_type: :auto)` is available for every operation. `response_type: :text` returns raw response text. This gem includes 18 API operations.
+Use an operation-specific method for normal calls. `request(operation_id, params = {}, response_type: :auto)` is available for every operation. `response_type: :text` returns raw response text. This gem includes 20 API operations.
 
 ```ruby
 client = Crawlora::Boardgamegeek::Client.new(api_key: ENV.fetch("CRAWLORA_API_KEY"), timeout: 30)
@@ -54,5 +54,7 @@ Browse every route included in this gem. The [endpoint reference](https://github
 | `GET` | `/boardgamegeek/taxonomy` | `boardgamegeek-taxonomy` | List BoardGameGeek's object-type, subtype and link-type enums |
 | `GET` | `/boardgamegeek/thread/{id}` | `boardgamegeek-thread` | Get a BoardGameGeek thread and one page of its articles |
 | `GET` | `/boardgamegeek/threads` | `boardgamegeek-threads` | List a BoardGameGeek object's forum threads |
+| `GET` | `/boardgamegeek/user/{id}` | `boardgamegeek-user` | Get a BoardGameGeek member profile |
+| `GET` | `/boardgamegeek/users` | `boardgamegeek-users` | Find a BoardGameGeek member by username |
 
 See [Crawlora](https://crawlora.net/?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-ruby-homepage), the [API documentation](https://crawlora.net/docs?utm_source=rubygems&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-ruby-api-docs), and [the package repository](https://github.com/Crawlora-org/crawlora-boardgamegeek) for account setup, the API operation reference, and release history.

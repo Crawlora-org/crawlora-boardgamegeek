@@ -1,6 +1,6 @@
 {
   "platform": "boardgamegeek",
-  "operationCount": 18,
+  "operationCount": 20,
   "operationIds": [
     "boardgamegeek-blog",
     "boardgamegeek-blogpost",
@@ -19,7 +19,9 @@
     "boardgamegeek-reviews",
     "boardgamegeek-taxonomy",
     "boardgamegeek-thread",
-    "boardgamegeek-threads"
+    "boardgamegeek-threads",
+    "boardgamegeek-user",
+    "boardgamegeek-users"
   ],
   "methods": {
     "blog": "boardgamegeek-blog",
@@ -39,7 +41,9 @@
     "reviews": "boardgamegeek-reviews",
     "taxonomy": "boardgamegeek-taxonomy",
     "thread": "boardgamegeek-thread",
-    "threads": "boardgamegeek-threads"
+    "threads": "boardgamegeek-threads",
+    "user": "boardgamegeek-user",
+    "users": "boardgamegeek-users"
   },
   "operations": {
     "boardgamegeek-blog": {
@@ -1214,6 +1218,65 @@
           "name": "pageid",
           "type": "integer",
           "x-example": 1
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-user": {
+      "id": "boardgamegeek-user",
+      "method": "GET",
+      "path": "/boardgamegeek/user/{id}",
+      "pathParams": [
+        "id"
+      ],
+      "queryParams": [],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "BoardGameGeek numeric user id, positive integer; for example 20607",
+          "in": "path",
+          "name": "id",
+          "required": true,
+          "type": "string",
+          "x-example": "20607"
+        }
+      ],
+      "produces": [
+        "application/json"
+      ],
+      "security": [
+        "ApiKeyAuth"
+      ]
+    },
+    "boardgamegeek-users": {
+      "id": "boardgamegeek-users",
+      "method": "GET",
+      "path": "/boardgamegeek/users",
+      "pathParams": [],
+      "queryParams": [
+        {
+          "name": "username",
+          "in": "query",
+          "type": "string",
+          "required": true
+        }
+      ],
+      "bodyParam": null,
+      "bodyRequired": false,
+      "params": [
+        {
+          "description": "Exact BoardGameGeek username, case-insensitive, at most 64 characters",
+          "in": "query",
+          "name": "username",
+          "required": true,
+          "type": "string",
+          "x-example": "cney"
         }
       ],
       "produces": [

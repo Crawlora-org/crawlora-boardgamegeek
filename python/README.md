@@ -1,6 +1,6 @@
 # crawlora-boardgamegeek — BoardGameGeek API client for Python
 
-Python client for Crawlora's hosted BoardGameGeek API. It exposes 18 API endpoints covering public game, geeklist, review, thread, and taxonomy data. Requests go to [Crawlora](https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-python-homepage); the package does not run a browser or scrape
+Python client for Crawlora's hosted BoardGameGeek API. It exposes 20 API endpoints covering public game, geeklist, review, thread, and taxonomy data. Requests go to [Crawlora](https://crawlora.net/?utm_source=pypi&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-python-homepage); the package does not run a browser or scrape
 BoardGameGeek locally. A Crawlora account and `CRAWLORA_API_KEY` are required,
 and API use is billed under your Crawlora account. Crawlora is independent from and not endorsed by
 BoardGameGeek or its owners.
@@ -91,6 +91,8 @@ This package exposes every route below through direct snake_case methods and the
 | `GET` | `/boardgamegeek/taxonomy` | `boardgamegeek-taxonomy` | List BoardGameGeek's object-type, subtype and link-type enums |
 | `GET` | `/boardgamegeek/thread/{id}` | `boardgamegeek-thread` | Get a BoardGameGeek thread and one page of its articles |
 | `GET` | `/boardgamegeek/threads` | `boardgamegeek-threads` | List a BoardGameGeek object's forum threads |
+| `GET` | `/boardgamegeek/user/{id}` | `boardgamegeek-user` | Get a BoardGameGeek member profile |
+| `GET` | `/boardgamegeek/users` | `boardgamegeek-users` | Find a BoardGameGeek member by username |
 
 ## Configuration
 

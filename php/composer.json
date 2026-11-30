@@ -1,6 +1,6 @@
 {
   "name": "crawlora/boardgamegeek",
-  "description": "Crawlora BoardGameGeek API client with 18 endpoints for public game, geeklist, review, thread, and taxonomy data",
+  "description": "Crawlora BoardGameGeek API client with 20 endpoints for public game, geeklist, review, thread, and taxonomy data",
   "keywords": [
     "crawlora",
     "api-client",

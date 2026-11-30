@@ -9,7 +9,7 @@ import {
 
 export class BoardGameGeekClient extends CrawloraClient {
   constructor(options = {}) {
-    super({ ...options, userAgent: options.userAgent ?? "crawlora-boardgamegeek-js/0.2.0" });
+    super({ ...options, userAgent: options.userAgent ?? "crawlora-boardgamegeek-js/0.3.0" });
     this["blog"] = (...args) => this.request("boardgamegeek-blog", ...args);
     this["blogpost"] = (...args) => this.request("boardgamegeek-blogpost", ...args);
     this["blogposts"] = (...args) => this.request("boardgamegeek-blogposts", ...args);
@@ -28,6 +28,8 @@ export class BoardGameGeekClient extends CrawloraClient {
     this["taxonomy"] = (...args) => this.request("boardgamegeek-taxonomy", ...args);
     this["thread"] = (...args) => this.request("boardgamegeek-thread", ...args);
     this["threads"] = (...args) => this.request("boardgamegeek-threads", ...args);
+    this["user"] = (...args) => this.request("boardgamegeek-user", ...args);
+    this["users"] = (...args) => this.request("boardgamegeek-users", ...args);
   }
 }
 
@@ -40,5 +42,5 @@ export {
   CrawloraServerError
 };
 export { groups, operations, operationCount, OperationIds } from "./operations.js";
-export const VERSION = "0.2.0";
+export const VERSION = "0.3.0";
 export default BoardGameGeekClient;

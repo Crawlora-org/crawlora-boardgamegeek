@@ -7,7 +7,7 @@ from .async_client import AsyncCrawloraClient
 class BoardGameGeekClient(CrawloraClient):
     """Synchronous BoardGameGeek API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.2.0')
+        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.3.0')
         super().__init__(*args, **kwargs)
 
     def blog(self, **params: Any) -> Any:
@@ -118,10 +118,22 @@ class BoardGameGeekClient(CrawloraClient):
         headers = params.pop('_headers', None)
         return self.request('boardgamegeek-threads', params, response_type=response_type, timeout=timeout, headers=headers)
 
+    def user(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('boardgamegeek-user', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    def users(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return self.request('boardgamegeek-users', params, response_type=response_type, timeout=timeout, headers=headers)
+
 class AsyncBoardGameGeekClient(AsyncCrawloraClient):
     """Asynchronous BoardGameGeek API client."""
     def __init__(self, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.2.0')
+        kwargs.setdefault('user_agent', 'crawlora-boardgamegeek-python/0.3.0')
         super().__init__(*args, **kwargs)
 
     async def blog(self, **params: Any) -> Any:
@@ -231,3 +243,15 @@ class AsyncBoardGameGeekClient(AsyncCrawloraClient):
         timeout = params.pop('_timeout', None)
         headers = params.pop('_headers', None)
         return await self.request('boardgamegeek-threads', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def user(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('boardgamegeek-user', params, response_type=response_type, timeout=timeout, headers=headers)
+
+    async def users(self, **params: Any) -> Any:
+        response_type = params.pop('_response_type', 'auto')
+        timeout = params.pop('_timeout', None)
+        headers = params.pop('_headers', None)
+        return await self.request('boardgamegeek-users', params, response_type=response_type, timeout=timeout, headers=headers)

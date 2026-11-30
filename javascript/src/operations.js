@@ -705,6 +705,53 @@ export const operations = {
     "security": [
       "ApiKeyAuth"
     ]
+  },
+  "boardgamegeek-user": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "boardgamegeek-user",
+    "method": "GET",
+    "path": "/boardgamegeek/user/{id}",
+    "pathParams": [
+      "id"
+    ],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [],
+    "security": [
+      "ApiKeyAuth"
+    ]
+  },
+  "boardgamegeek-users": {
+    "bodyParam": null,
+    "bodyRequired": false,
+    "consumes": [
+      "application/json"
+    ],
+    "formParams": [],
+    "id": "boardgamegeek-users",
+    "method": "GET",
+    "path": "/boardgamegeek/users",
+    "pathParams": [],
+    "produces": [
+      "application/json"
+    ],
+    "queryParams": [
+      {
+        "in": "query",
+        "name": "username",
+        "required": true,
+        "type": "string"
+      }
+    ],
+    "security": [
+      "ApiKeyAuth"
+    ]
   }
 };
 
@@ -727,11 +774,13 @@ export const groups = {
     "reviews": "boardgamegeek-reviews",
     "taxonomy": "boardgamegeek-taxonomy",
     "thread": "boardgamegeek-thread",
-    "threads": "boardgamegeek-threads"
+    "threads": "boardgamegeek-threads",
+    "user": "boardgamegeek-user",
+    "users": "boardgamegeek-users"
   }
 };
 
-export const operationCount = 18;
+export const operationCount = 20;
 
 export const OperationIds = Object.freeze({
   "BoardgamegeekBlog": "boardgamegeek-blog",
@@ -751,5 +800,7 @@ export const OperationIds = Object.freeze({
   "BoardgamegeekReviews": "boardgamegeek-reviews",
   "BoardgamegeekTaxonomy": "boardgamegeek-taxonomy",
   "BoardgamegeekThread": "boardgamegeek-thread",
-  "BoardgamegeekThreads": "boardgamegeek-threads"
+  "BoardgamegeekThreads": "boardgamegeek-threads",
+  "BoardgamegeekUser": "boardgamegeek-user",
+  "BoardgamegeekUsers": "boardgamegeek-users"
 });

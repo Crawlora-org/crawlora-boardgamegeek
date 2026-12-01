@@ -1,6 +1,6 @@
 {
   "name": "crawlora/boardgamegeek",
-  "description": "Crawlora BoardGameGeek API client with 20 endpoints for public game, geeklist, review, thread, and taxonomy data",
+  "description": "PHP client for Crawlora's hosted BoardGameGeek API. Access public game, geeklist, review, thread, and taxonomy data.",
   "keywords": [
     "crawlora",
     "api-client",
@@ -40,6 +40,6 @@
   "homepage": "https://crawlora.net/?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-php-homepage",
   "support": {
     "source": "https://github.com/Crawlora-org/crawlora-boardgamegeek",
-    "docs": "https://crawlora.net/docs?utm_source=packagist&utm_medium=referral&utm_campaign=platform-clients&utm_content=boardgamegeek-php-api-docs"
+    "docs": "https://github.com/Crawlora-org/crawlora-boardgamegeek/blob/main/php/README.md"
   }
 }

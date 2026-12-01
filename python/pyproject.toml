@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "crawlora-boardgamegeek"
 version = "0.3.0"
-description = "Crawlora BoardGameGeek API client with 20 endpoints for public game, geeklist, review, thread, and taxonomy data"
+description = "Python client for Crawlora's hosted BoardGameGeek API. Access public game, geeklist, review, thread, and taxonomy data."
 readme = "README.md"
 keywords = ["crawlora", "api-client", "sdk", "web-scraping", "scraping-api", "boardgamegeek", "boardgamegeek-api", "boardgamegeek-scraper", "boardgamegeek-data", "boardgamegeek-public-game", "boardgamegeek-geeklist", "boardgamegeek-review", "boardgamegeek-thread", "boardgamegeek-taxonomy-data"]
 requires-python = ">=3.10"
